@@ -1,0 +1,1727 @@
+Scouting Insight: CIS 420 Phase 2, Part B3: query_results.txt
+Clad Sanon (sanonc207), Lucas Salas (salasld208)
+
+Actual output of every query in queries.sql, run on the database built
+from schema.sql, triggers.sql and data.sql (MySQL Community Server 26.7.0):
+    mysql -u root -p --table --default-character-set=utf8mb4 < sql/queries.sql
+Every row of every result is shown.
+
+==============================================================================
+Q1. Which NHL players are currently on the Boston Bruins roster, and
+    what positions do they play?
+"Currently" = a roster assignment with no end date.
+==============================================================================
++------------+--------------+------------+-----------------+
+| first_name | last_name    | position   | on_roster_since |
++------------+--------------+------------+-----------------+
+| John       | Beecher      | Center     | 2023-10-11      |
+| Patrick    | Brown        | Center     | 2023-10-21      |
+| Riley      | Duran        | Center     | 2025-04-10      |
+| John       | Farinacci    | Center     | 2025-04-15      |
+| Morgan     | Geekie       | Center     | 2023-10-11      |
+| Tyler      | Johnson      | Center     | 2024-11-05      |
+| Mark       | Kastelic     | Center     | 2024-10-08      |
+| Marat      | Khusnutdinov | Center     | 2025-03-08      |
+| Jakub      | Lauko        | Center     | 2025-03-08      |
+| Vinni      | Lettieri     | Center     | 2025-01-14      |
+| Elias      | Lindholm     | Center     | 2024-10-08      |
+| Georgii    | Merkulov     | Center     | 2023-12-30      |
+| Fraser     | Minten       | Center     | 2025-04-05      |
+| Casey      | Mittelstadt  | Center     | 2025-03-08      |
+| Matthew    | Poitras      | Center     | 2023-10-11      |
+| Pavel      | Zacha        | Center     | 2023-10-11      |
+| Cole       | Koepke       | Left wing  | 2024-10-08      |
+| Riley      | Tufte        | Left wing  | 2024-10-10      |
+| Jeffrey    | Viel         | Left wing  | 2024-11-18      |
+| Fabian     | Lysell       | Right wing | 2024-12-28      |
+| David      | Pastrnak     | Right wing | 2023-10-11      |
+| Oliver     | Wahlstrom    | Right wing | 2024-12-19      |
+| Frederic   | Brunet       | Defense    | 2025-04-15      |
+| Michael    | Callahan     | Defense    | 2025-01-14      |
+| Henri      | Jokiharju    | Defense    | 2025-03-08      |
+| Hampus     | Lindholm     | Defense    | 2023-10-11      |
+| Mason      | Lohrei       | Defense    | 2023-11-02      |
+| Charlie    | McAvoy       | Defense    | 2023-10-11      |
+| Ian        | Mitchell     | Defense    | 2023-10-21      |
+| Andrew     | Peeke        | Defense    | 2024-03-14      |
+| Parker     | Wotherspoon  | Defense    | 2023-11-02      |
+| Nikita     | Zadorov      | Defense    | 2024-10-08      |
+| Michael    | DiPietro     | Goalie     | 2025-01-23      |
+| Joonas     | Korpisalo    | Goalie     | 2024-10-08      |
+| Jeremy     | Swayman      | Goalie     | 2023-10-11      |
++------------+--------------+------------+-----------------+
+(35 rows)
+
+==============================================================================
+Q2. Which players have played for more than one NHL team during the
+    2023-24 and 2024-25 seasons?
+Teams are listed in the order the player first played for them.
+==============================================================================
++----------------+----------------+-------+-----------------------------------------------------------------+
+| first_name     | last_name      | teams | teams_in_order                                                  |
++----------------+----------------+-------+-----------------------------------------------------------------+
+| Anthony        | Beauvillier    |     5 | VAN (22 GP), CHI (23 GP), NSH (15 GP), PIT (63 GP), WSH (18 GP) |
+| Vincent        | Desharnais     |     4 | EDM (78 GP), VAN (34 GP), PIT (10 GP), SJS (7 GP)               |
+| Andrei         | Kuzmenko       |     4 | VAN (43 GP), CGY (66 GP), PHI (7 GP), LAK (22 GP)               |
+| Daniel         | Sprong         |     4 | DET (76 GP), VAN (9 GP), SEA (10 GP), NJD (11 GP)               |
+| Jaret          | Anderson-Dolan |     3 | LAK (30 GP), NSH (1 GP), WPG (7 GP)                             |
+| Nicolas        | Aube-Kubel     |     3 | WSH (60 GP), BUF (19 GP), NYR (3 GP)                            |
+| Tobias         | Bjornfot       |     3 | LAK (1 GP), VGK (2 GP), FLA (15 GP)                             |
+| Adam           | Boqvist        |     3 | CBJ (35 GP), FLA (18 GP), NYI (17 GP)                           |
+| Robert         | Bortuzzo       |     3 | STL (4 GP), NYI (23 GP), UTA (17 GP)                            |
+| Michael        | Bunting        |     3 | CAR (60 GP), PIT (79 GP), NSH (18 GP)                           |
+| Sam            | Carrick        |     3 | ANA (61 GP), EDM (16 GP), NYR (80 GP)                           |
+| Cody           | Ceci           |     3 | EDM (79 GP), SJS (54 GP), DAL (31 GP)                           |
+| Calvin         | de Haan        |     3 | TBL (59 GP), COL (44 GP), NYR (3 GP)                            |
+| Travis         | Dermott        |     3 | ARI (50 GP), EDM (10 GP), MIN (9 GP)                            |
+| Nick           | DeSimone       |     3 | CGY (23 GP), NJD (11 GP), UTA (20 GP)                           |
+| Connor         | Dewar          |     3 | MIN (57 GP), TOR (48 GP), PIT (17 GP)                           |
+| Anthony        | Duclair        |     3 | SJS (56 GP), TBL (17 GP), NYI (44 GP)                           |
+| Brandon        | Duhaime        |     3 | MIN (62 GP), COL (18 GP), WSH (82 GP)                           |
+| Mathew         | Dumba          |     3 | ARI (58 GP), TBL (18 GP), DAL (63 GP)                           |
+| Brian          | Dumoulin       |     3 | SEA (80 GP), ANA (61 GP), NJD (19 GP)                           |
+| Joel           | Edmundson      |     3 | WSH (44 GP), TOR (9 GP), LAK (73 GP)                            |
+| Liam           | Foudy          |     3 | CBJ (1 GP), NSH (12 GP), NYI (2 GP)                             |
+| Dennis         | Gilbert        |     3 | CGY (34 GP), BUF (25 GP), OTT (4 GP)                            |
+| Cody           | Glass          |     3 | NSH (41 GP), PIT (51 GP), NJD (14 GP)                           |
+| Noah           | Gregor         |     3 | TOR (63 GP), OTT (40 GP), SJS (12 GP)                           |
+| Jake           | Guentzel       |     3 | PIT (50 GP), CAR (17 GP), TBL (80 GP)                           |
+| Danton         | Heinen         |     3 | BOS (74 GP), VAN (51 GP), PIT (28 GP)                           |
+| Vinnie         | Hinostroza     |     3 | PIT (14 GP), NSH (13 GP), MIN (25 GP)                           |
+| Erik           | Johnson        |     3 | BUF (50 GP), PHI (39 GP), COL (14 GP)                           |
+| Max            | Jones          |     3 | ANA (52 GP), BOS (7 GP), EDM (19 GP)                            |
+| Kaapo          | Kahkonen       |     3 | SJS (31 GP), NJD (6 GP), COL (1 GP)                             |
+| Vladislav      | Kolyachonok    |     3 | ARI (5 GP), UTA (23 GP), PIT (12 GP)                            |
+| Oliver         | Kylington      |     3 | CGY (33 GP), COL (13 GP), ANA (6 GP)                            |
+| William        | Lagesson       |     3 | TOR (30 GP), ANA (10 GP), DET (7 GP)                            |
+| Elias          | Lindholm       |     3 | CGY (49 GP), VAN (26 GP), BOS (82 GP)                           |
+| Ilya           | Lyubushkin     |     3 | ANA (55 GP), TOR (19 GP), DAL (80 GP)                           |
+| Anthony        | Mantha         |     3 | WSH (56 GP), VGK (18 GP), CGY (13 GP)                           |
+| Patrick        | Maroon         |     3 | MIN (49 GP), BOS (2 GP), CHI (68 GP)                            |
+| Dakota         | Mermis         |     3 | MIN (47 GP), UTA (1 GP), TOR (3 GP)                             |
+| Ben            | Meyers         |     3 | COL (9 GP), ANA (14 GP), SEA (8 GP)                             |
+| Casey          | Mittelstadt    |     3 | BUF (62 GP), COL (81 GP), BOS (18 GP)                           |
+| Sean           | Monahan        |     3 | MTL (49 GP), WPG (34 GP), CBJ (54 GP)                           |
+| Alex           | Nylander       |     3 | PIT (5 GP), CBJ (23 GP), TOR (5 GP)                             |
+| Jordan         | Oesterle       |     3 | CGY (22 GP), BOS (22 GP), NSH (15 GP)                           |
+| Juuso          | Parssinen      |     3 | NSH (59 GP), COL (22 GP), NYR (11 GP)                           |
+| Mikko          | Rantanen       |     3 | COL (129 GP), CAR (13 GP), DAL (20 GP)                          |
+| James          | Reimer         |     3 | DET (25 GP), ANA (2 GP), BUF (22 GP)                            |
+| Eric           | Robinson       |     3 | CBJ (7 GP), BUF (40 GP), CAR (82 GP)                            |
+| Jack           | Roslovic       |     3 | CBJ (40 GP), NYR (19 GP), CAR (81 GP)                           |
+| Craig          | Smith          |     3 | DAL (75 GP), CHI (40 GP), DET (19 GP)                           |
+| Reilly         | Smith          |     3 | PIT (76 GP), NYR (58 GP), VGK (21 GP)                           |
+| Chris          | Tanev          |     3 | CGY (56 GP), DAL (19 GP), TOR (75 GP)                           |
+| Vladimir       | Tarasenko      |     3 | OTT (57 GP), FLA (19 GP), DET (80 GP)                           |
+| Tomas          | Tatar          |     3 | COL (27 GP), SEA (43 GP), NJD (74 GP)                           |
+| Tyler          | Toffoli        |     3 | NJD (61 GP), WPG (18 GP), SJS (78 GP)                           |
+| Yakov          | Trenin         |     3 | NSH (60 GP), COL (16 GP), MIN (76 GP)                           |
+| Vitek          | Vanecek        |     3 | NJD (32 GP), SJS (18 GP), FLA (7 GP)                            |
+| Jakub          | Vrana          |     3 | STL (21 GP), WSH (26 GP), NSH (13 GP)                           |
+| Sean           | Walker         |     3 | PHI (63 GP), COL (18 GP), CAR (82 GP)                           |
+| Jake           | Walman         |     3 | DET (63 GP), SJS (50 GP), EDM (15 GP)                           |
+| Scott          | Wedgewood      |     3 | DAL (32 GP), NSH (5 GP), COL (19 GP)                            |
+| Alexander      | Wennberg       |     3 | SEA (60 GP), NYR (19 GP), SJS (77 GP)                           |
+| Colin          | White          |     3 | PIT (11 GP), MTL (17 GP), SJS (3 GP)                            |
+| Nikita         | Zadorov        |     3 | CGY (21 GP), VAN (54 GP), BOS (81 GP)                           |
+| Jason          | Zucker         |     3 | ARI (51 GP), NSH (18 GP), BUF (73 GP)                           |
+| Calen          | Addison        |     2 | MIN (12 GP), SJS (60 GP)                                        |
+| Jake           | Allen          |     2 | MTL (21 GP), NJD (44 GP)                                        |
+| Michael        | Amadio         |     2 | VGK (73 GP), OTT (72 GP)                                        |
+| Justus         | Annunen        |     2 | COL (25 GP), NSH (23 GP)                                        |
+| Viktor         | Arvidsson      |     2 | LAK (18 GP), EDM (67 GP)                                        |
+| Yaroslav       | Askarov        |     2 | NSH (2 GP), SJS (13 GP)                                         |
+| Zachary        | Aston-Reese    |     2 | DET (3 GP), CBJ (79 GP)                                         |
+| Cam            | Atkinson       |     2 | PHI (70 GP), TBL (39 GP)                                        |
+| Kevin          | Bahl           |     2 | NJD (82 GP), CGY (73 GP)                                        |
+| Alex           | Barré-Boulet   |     2 | TBL (36 GP), MTL (2 GP)                                         |
+| Tyson          | Barrie         |     2 | NSH (41 GP), CGY (13 GP)                                        |
+| Justin         | Barron         |     2 | MTL (65 GP), NSH (45 GP)                                        |
+| Jake           | Bean           |     2 | CBJ (72 GP), CGY (64 GP)                                        |
+| Emil           | Bemstrom       |     2 | CBJ (32 GP), PIT (38 GP)                                        |
+| Jacob          | Bernard-Docker |     2 | OTT (97 GP), BUF (15 GP)                                        |
+| Tyler          | Bertuzzi       |     2 | TOR (80 GP), CHI (82 GP)                                        |
+| Oliver         | Bjorkstrand    |     2 | SEA (143 GP), TBL (18 GP)                                       |
+| Nick           | Bjugstad       |     2 | ARI (76 GP), UTA (66 GP)                                        |
+| Colin          | Blackwell      |     2 | CHI (44 GP), DAL (63 GP)                                        |
+| Mackenzie      | Blackwood      |     2 | SJS (63 GP), COL (37 GP)                                        |
+| Nick           | Blankenburg    |     2 | CBJ (12 GP), NSH (60 GP)                                        |
+| Zach           | Bogosian       |     2 | TBL (4 GP), MIN (142 GP)                                        |
+| Jesper         | Boqvist        |     2 | BOS (47 GP), FLA (78 GP)                                        |
+| Will           | Borgen         |     2 | SEA (115 GP), NYR (51 GP)                                       |
+| Travis         | Boyd           |     2 | ARI (16 GP), MIN (3 GP)                                         |
+| Erik           | Brannstrom     |     2 | OTT (76 GP), VAN (28 GP)                                        |
+| Justin         | Brazeau        |     2 | BOS (76 GP), MIN (19 GP)                                        |
+| Philip         | Broberg        |     2 | EDM (12 GP), STL (68 GP)                                        |
+| TJ             | Brodie         |     2 | TOR (78 GP), CHI (54 GP)                                        |
+| Joshua         | Brown          |     2 | ARI (51 GP), EDM (10 GP)                                        |
+| Callahan       | Burke          |     2 | CAR (1 GP), VGK (7 GP)                                          |
+| Kyle           | Burroughs      |     2 | SJS (73 GP), LAK (33 GP)                                        |
+| Bowen          | Byram          |     2 | COL (55 GP), BUF (100 GP)                                       |
+| Michael        | Carcone        |     2 | ARI (74 GP), UTA (53 GP)                                        |
+| Brandon        | Carlo          |     2 | BOS (139 GP), TOR (20 GP)                                       |
+| Alexandre      | Carrier        |     2 | NSH (101 GP), MTL (51 GP)                                       |
+| William        | Carrier        |     2 | VGK (39 GP), CAR (43 GP)                                        |
+| Declan         | Chisholm       |     2 | WPG (2 GP), MIN (95 GP)                                         |
+| Dennis         | Cholowski      |     2 | NYI (33 GP), NJD (6 GP)                                         |
+| Jakob          | Chychrun       |     2 | OTT (82 GP), WSH (74 GP)                                        |
+| Filip          | Chytil         |     2 | NYR (51 GP), VAN (15 GP)                                        |
+| Dylan          | Coghlan        |     2 | CAR (1 GP), WPG (6 GP)                                          |
+| Ian            | Cole           |     2 | VAN (78 GP), UTA (82 GP)                                        |
+| Eric           | Comrie         |     2 | BUF (10 GP), WPG (20 GP)                                        |
+| Logan          | Cooley         |     2 | ARI (82 GP), UTA (75 GP)                                        |
+| Paul           | Cotter         |     2 | VGK (76 GP), NJD (79 GP)                                        |
+| Nick           | Cousins        |     2 | FLA (69 GP), OTT (50 GP)                                        |
+| Charlie        | Coyle          |     2 | BOS (146 GP), COL (19 GP)                                       |
+| Dylan          | Cozens         |     2 | BUF (140 GP), OTT (21 GP)                                       |
+| Cameron        | Crotty         |     2 | ARI (1 GP), MIN (1 GP)                                          |
+| Lawson         | Crouse         |     2 | ARI (81 GP), UTA (81 GP)                                        |
+| Tony           | DeAngelo       |     2 | CAR (31 GP), NYI (35 GP)                                        |
+| Jake           | DeBrusk        |     2 | BOS (80 GP), VAN (82 GP)                                        |
+| Ty             | Dellandrea     |     2 | DAL (42 GP), SJS (68 GP)                                        |
+| Casey          | DeSmith        |     2 | VAN (29 GP), DAL (27 GP)                                        |
+| Brenden        | Dillon         |     2 | WPG (77 GP), NJD (82 GP)                                        |
+| Josh           | Doan           |     2 | ARI (11 GP), UTA (51 GP)                                        |
+| Jack           | Drury          |     2 | CAR (113 GP), COL (33 GP)                                       |
+| Jamie          | Drysdale       |     2 | ANA (10 GP), PHI (94 GP)                                        |
+| Pierre-Luc     | Dubois         |     2 | LAK (82 GP), WSH (82 GP)                                        |
+| Walker         | Duehr          |     2 | CGY (56 GP), SJS (8 GP)                                         |
+| Sean           | Durzi          |     2 | ARI (76 GP), UTA (30 GP)                                        |
+| Oliver         | Ekman-Larsson  |     2 | FLA (80 GP), TOR (77 GP)                                        |
+| Lars           | Eller          |     2 | PIT (99 GP), WSH (63 GP)                                        |
+| Ty             | Emberson       |     2 | SJS (30 GP), EDM (76 GP)                                        |
+| Andreas        | Englund        |     2 | LAK (93 GP), NSH (24 GP)                                        |
+| Michael        | Eyssimont      |     2 | TBL (138 GP), SEA (20 GP)                                       |
+| Robby          | Fabbri         |     2 | DET (68 GP), ANA (44 GP)                                        |
+| Dante          | Fabbro         |     2 | NSH (62 GP), CBJ (62 GP)                                        |
+| Samuel         | Fagemo         |     2 | NSH (4 GP), LAK (4 GP)                                          |
+| Radek          | Faksa          |     2 | DAL (74 GP), STL (70 GP)                                        |
+| Joel           | Farabee        |     2 | PHI (132 GP), CGY (31 GP)                                       |
+| Christian      | Fischer        |     2 | DET (124 GP), CBJ (1 GP)                                        |
+| Haydn          | Fleury         |     2 | TBL (24 GP), WPG (39 GP)                                        |
+| Warren         | Foegele        |     2 | EDM (82 GP), LAK (82 GP)                                        |
+| Derek          | Forbort        |     2 | BOS (35 GP), VAN (54 GP)                                        |
+| Cam            | Fowler         |     2 | ANA (98 GP), STL (51 GP)                                        |
+| Trent          | Frederic       |     2 | BOS (139 GP), EDM (1 GP)                                        |
+| Morgan         | Frost          |     2 | PHI (120 GP), CGY (32 GP)                                       |
+| Adam           | Gaudette       |     2 | STL (2 GP), OTT (81 GP)                                         |
+| Brendan        | Gaunce         |     2 | CBJ (24 GP), MIN (12 GP)                                        |
+| Alexandar      | Georgiev       |     2 | COL (81 GP), SJS (31 GP)                                        |
+| Patrick        | Giles          |     2 | FLA (9 GP), SJS (8 GP)                                          |
+| Zemgus         | Girgensons     |     2 | BUF (63 GP), TBL (82 GP)                                        |
+| Barclay        | Goodrow        |     2 | NYR (80 GP), SJS (77 GP)                                        |
+| Shayne         | Gostisbehere   |     2 | DET (81 GP), CAR (70 GP)                                        |
+| Yanni          | Gourde         |     2 | SEA (116 GP), TBL (21 GP)                                       |
+| Mikael         | Granlund       |     2 | SJS (121 GP), DAL (31 GP)                                       |
+| A.J.           | Greer          |     2 | CGY (59 GP), FLA (81 GP)                                        |
+| Carl           | Grundstrom     |     2 | LAK (50 GP), SJS (56 GP)                                        |
+| Matt           | Grzelcyk       |     2 | BOS (63 GP), PIT (82 GP)                                        |
+| Dylan          | Guenther       |     2 | ARI (45 GP), UTA (70 GP)                                        |
+| Denis          | Gurianov       |     2 | NSH (14 GP), PHI (4 GP)                                         |
+| Erik           | Gustafsson     |     2 | NYR (76 GP), DET (60 GP)                                        |
+| Robert         | Hagg           |     2 | ANA (5 GP), VGK (2 GP)                                          |
+| Jani           | Hakanpää       |     2 | DAL (64 GP), TOR (2 GP)                                         |
+| Taylor         | Hall           |     2 | CHI (56 GP), CAR (31 GP)                                        |
+| Noah           | Hanifin        |     2 | CGY (61 GP), VGK (99 GP)                                        |
+| Joel           | Hanley         |     2 | DAL (32 GP), CGY (63 GP)                                        |
+| Jansen         | Harkins        |     2 | PIT (45 GP), ANA (62 GP)                                        |
+| Jordan         | Harris         |     2 | MTL (56 GP), CBJ (33 GP)                                        |
+| Kevin          | Hayes          |     2 | STL (79 GP), PIT (64 GP)                                        |
+| Barrett        | Hayton         |     2 | ARI (33 GP), UTA (82 GP)                                        |
+| Adam           | Henrique       |     2 | ANA (60 GP), EDM (103 GP)                                       |
+| Tomas          | Hertl          |     2 | SJS (48 GP), VGK (79 GP)                                        |
+| Dylan          | Holloway       |     2 | EDM (38 GP), STL (77 GP)                                        |
+| Alexander      | Holtz          |     2 | NJD (82 GP), VGK (53 GP)                                        |
+| Ville          | Husso          |     2 | DET (28 GP), ANA (4 GP)                                         |
+| Bokondji       | Imama          |     2 | OTT (6 GP), PIT (16 GP)                                         |
+| Connor         | Ingram         |     2 | ARI (50 GP), UTA (22 GP)                                        |
+| Mark           | Jankowski      |     2 | NSH (73 GP), CAR (19 GP)                                        |
+| Tanner         | Jeannot        |     2 | TBL (55 GP), LAK (67 GP)                                        |
+| Jan            | Jenik          |     2 | ARI (5 GP), OTT (2 GP)                                          |
+| Nick           | Jensen         |     2 | WSH (78 GP), OTT (71 GP)                                        |
+| David          | Jiricek        |     2 | CBJ (49 GP), MIN (6 GP)                                         |
+| Jack           | Johnson        |     2 | COL (80 GP), CBJ (41 GP)                                        |
+| Reese          | Johnson        |     2 | CHI (42 GP), MIN (3 GP)                                         |
+| Tyler          | Johnson        |     2 | CHI (67 GP), BOS (9 GP)                                         |
+| Henri          | Jokiharju      |     2 | BUF (116 GP), BOS (18 GP)                                       |
+| Caleb          | Jones          |     2 | COL (25 GP), LAK (6 GP)                                         |
+| Seth           | Jones          |     2 | CHI (109 GP), FLA (21 GP)                                       |
+| Mathieu        | Joseph         |     2 | OTT (72 GP), STL (60 GP)                                        |
+| Pierre-Olivier | Joseph         |     2 | PIT (76 GP), STL (23 GP)                                        |
+| Tyson          | Jost           |     2 | BUF (43 GP), CAR (39 GP)                                        |
+| Kaapo          | Kakko          |     2 | NYR (91 GP), SEA (49 GP)                                        |
+| Arthur         | Kaliyev        |     2 | LAK (51 GP), NYR (14 GP)                                        |
+| Kasperi        | Kapanen        |     2 | STL (83 GP), EDM (57 GP)                                        |
+| Mark           | Kastelic       |     2 | OTT (63 GP), BOS (61 GP)                                        |
+| Boris          | Katchouk       |     2 | CHI (38 GP), OTT (21 GP)                                        |
+| Clayton        | Keller         |     2 | ARI (78 GP), UTA (81 GP)                                        |
+| Parker         | Kelly          |     2 | OTT (80 GP), COL (80 GP)                                        |
+| Alexander      | Kerfoot        |     2 | ARI (82 GP), UTA (81 GP)                                        |
+| Michael        | Kesselring     |     2 | ARI (65 GP), UTA (82 GP)                                        |
+| Marat          | Khusnutdinov   |     2 | MIN (73 GP), BOS (18 GP)                                        |
+| Justin         | Kirkland       |     2 | ARI (2 GP), CGY (21 GP)                                         |
+| John           | Klingberg      |     2 | TOR (14 GP), EDM (11 GP)                                        |
+| Spencer        | Knight         |     2 | FLA (23 GP), CHI (15 GP)                                        |
+| Cole           | Koepke         |     2 | TBL (9 GP), BOS (73 GP)                                         |
+| Joonas         | Korpisalo      |     2 | OTT (55 GP), BOS (27 GP)                                        |
+| Klim           | Kostin         |     2 | DET (33 GP), SJS (54 GP)                                        |
+| Johnathan      | Kovacevic      |     2 | MTL (62 GP), NJD (81 GP)                                        |
+| Nikolai        | Kovalenko      |     2 | COL (28 GP), SJS (29 GP)                                        |
+| Darcy          | Kuemper        |     2 | WSH (33 GP), LAK (50 GP)                                        |
+| Luke           | Kunin          |     2 | SJS (140 GP), CBJ (12 GP)                                       |
+| Evgeny         | Kuznetsov      |     2 | WSH (43 GP), CAR (20 GP)                                        |
+| Kevin          | Labanc         |     2 | SJS (46 GP), CBJ (34 GP)                                        |
+| Sam            | Lafferty       |     2 | VAN (79 GP), BUF (60 GP)                                        |
+| Patrik         | Laine          |     2 | CBJ (18 GP), MTL (52 GP)                                        |
+| Kevin          | Lankinen       |     2 | NSH (24 GP), VAN (51 GP)                                        |
+| Scott          | Laughton       |     2 | PHI (142 GP), TOR (20 GP)                                       |
+| Jakub          | Lauko          |     2 | BOS (78 GP), MIN (38 GP)                                        |
+| Raphael        | Lavoie         |     2 | EDM (7 GP), VGK (9 GP)                                          |
+| Vinni          | Lettieri       |     2 | MIN (46 GP), BOS (26 GP)                                        |
+| Timothy        | Liljegren      |     2 | TOR (56 GP), SJS (67 GP)                                        |
+| Ryan           | Lindgren       |     2 | NYR (130 GP), COL (18 GP)                                       |
+| Gustav         | Lindstrom      |     2 | MTL (14 GP), ANA (32 GP)                                        |
+| Blake          | Lizotte        |     2 | LAK (62 GP), PIT (59 GP)                                        |
+| Ryan           | Lomberg        |     2 | FLA (75 GP), CGY (80 GP)                                        |
+| Steven         | Lorentz        |     2 | FLA (38 GP), TOR (80 GP)                                        |
+| Jake           | Lucchini       |     2 | MIN (40 GP), NSH (3 GP)                                         |
+| John           | Ludvig         |     2 | PIT (33 GP), COL (8 GP)                                         |
+| Olli           | Maatta         |     2 | DET (79 GP), UTA (70 GP)                                        |
+| Matias         | Maccelli       |     2 | ARI (82 GP), UTA (55 GP)                                        |
+| Kurtis         | MacDermid      |     2 | COL (29 GP), NJD (39 GP)                                        |
+| Josh           | Mahura         |     2 | FLA (30 GP), SEA (64 GP)                                        |
+| Beck           | Malenstyn      |     2 | WSH (81 GP), BUF (76 GP)                                        |
+| Victor         | Mancini        |     2 | NYR (15 GP), VAN (16 GP)                                        |
+| Andrew         | Mangiapane     |     2 | CGY (75 GP), WSH (81 GP)                                        |
+| Brad           | Marchand       |     2 | BOS (143 GP), FLA (10 GP)                                       |
+| Jonathan       | Marchessault   |     2 | VGK (82 GP), NSH (78 GP)                                        |
+| John           | Marino         |     2 | NJD (75 GP), UTA (35 GP)                                        |
+| Jacob          | Markstrom      |     2 | CGY (48 GP), NJD (49 GP)                                        |
+| Spencer        | Martin         |     2 | CBJ (13 GP), CAR (15 GP)                                        |
+| Alec           | Martinez       |     2 | VGK (55 GP), CHI (44 GP)                                        |
+| Jack           | McBain         |     2 | ARI (67 GP), UTA (82 GP)                                        |
+| Ryan           | McDonagh       |     2 | NSH (74 GP), TBL (82 GP)                                        |
+| Marc           | McLaughlin     |     2 | BOS (13 GP), NJD (2 GP)                                         |
+| Ryan           | McLeod         |     2 | EDM (81 GP), BUF (79 GP)                                        |
+| Jaycob         | Megna          |     2 | CHI (44 GP), FLA (8 GP)                                         |
+| Ilya           | Mikheyev       |     2 | VAN (78 GP), CHI (80 GP)                                        |
+| Colin          | Miller         |     2 | NJD (41 GP), WPG (65 GP)                                        |
+| J.T.           | Miller         |     2 | VAN (121 GP), NYR (32 GP)                                       |
+| Fraser         | Minten         |     2 | TOR (19 GP), BOS (6 GP)                                         |
+| Daniil         | Miromanov      |     2 | VGK (4 GP), CGY (64 GP)                                         |
+| Brandon        | Montour        |     2 | FLA (66 GP), SEA (81 GP)                                        |
+| J.J.           | Moser          |     2 | ARI (80 GP), TBL (54 GP)                                        |
+| Tyler          | Motte          |     2 | TBL (69 GP), DET (55 GP)                                        |
+| Petr           | Mrazek         |     2 | CHI (89 GP), DET (5 GP)                                         |
+| Philippe       | Myers          |     2 | TBL (5 GP), TOR (36 GP)                                         |
+| Martin         | Necas          |     2 | CAR (126 GP), COL (30 GP)                                       |
+| Brock          | Nelson         |     2 | NYI (143 GP), COL (19 GP)                                       |
+| Stefan         | Noesen         |     2 | CAR (81 GP), NJD (78 GP)                                        |
+| Josh           | Norris         |     2 | OTT (103 GP), BUF (3 GP)                                        |
+| Tomas          | Nosek          |     2 | NJD (36 GP), FLA (59 GP)                                        |
+| Tommy          | Novak          |     2 | NSH (123 GP), PIT (2 GP)                                        |
+| Gustav         | Nyquist        |     2 | NSH (138 GP), MIN (22 GP)                                       |
+| Liam           | O'Brien        |     2 | ARI (75 GP), UTA (28 GP)                                        |
+| Drew           | O'Connor       |     2 | PIT (132 GP), VAN (31 GP)                                       |
+| Nikita         | Okhotiuk       |     2 | SJS (43 GP), CGY (9 GP)                                         |
+| Kyle           | Okposo         |     2 | BUF (61 GP), FLA (6 GP)                                         |
+| Victor         | Olofsson       |     2 | BUF (51 GP), VGK (56 GP)                                        |
+| Zack           | Ostapchuk      |     2 | OTT (50 GP), SJS (13 GP)                                        |
+| Brayden        | Pachal         |     2 | VGK (17 GP), CGY (109 GP)                                       |
+| Max            | Pacioretty     |     2 | WSH (47 GP), TOR (37 GP)                                        |
+| Tanner         | Pearson        |     2 | MTL (54 GP), VGK (78 GP)                                        |
+| Andrew         | Peeke          |     2 | CBJ (23 GP), BOS (91 GP)                                        |
+| Jakob          | Pelletier      |     2 | CGY (37 GP), PHI (25 GP)                                        |
+| David          | Perron         |     2 | DET (76 GP), OTT (43 GP)                                        |
+| Corey          | Perry          |     2 | CHI (16 GP), EDM (119 GP)                                       |
+| Scott          | Perunovich     |     2 | STL (78 GP), NYI (11 GP)                                        |
+| Brett          | Pesce          |     2 | CAR (70 GP), NJD (72 GP)                                        |
+| Marcus         | Pettersson     |     2 | PIT (129 GP), VAN (31 GP)                                       |
+| Matthew        | Phillips       |     2 | WSH (28 GP), PIT (3 GP)                                         |
+| Vasily         | Podkolzin      |     2 | VAN (19 GP), EDM (82 GP)                                        |
+| Vasily         | Ponomarev      |     2 | CAR (2 GP), PIT (7 GP)                                          |
+| Andrew         | Poturalski     |     2 | SEA (2 GP), SJS (3 GP)                                          |
+| Jesse          | Puljujarvi     |     2 | PIT (48 GP), FLA (5 GP)                                         |
+| Taylor         | Raddysh        |     2 | CHI (73 GP), WSH (80 GP)                                        |
+| Mike           | Reilly         |     2 | FLA (2 GP), NYI (77 GP)                                         |
+| Anthony        | Richard        |     2 | BOS (9 GP), PHI (15 GP)                                         |
+| Matt           | Roy            |     2 | LAK (81 GP), WSH (69 GP)                                        |
+| Chad           | Ruhwedel       |     2 | PIT (47 GP), NYR (10 GP)                                        |
+| Adam           | Ruzicka        |     2 | CGY (39 GP), ARI (3 GP)                                         |
+| Brandon        | Saad           |     2 | STL (125 GP), VGK (29 GP)                                       |
+| Ilya           | Samsonov       |     2 | TOR (40 GP), VGK (29 GP)                                        |
+| Zachary        | Sanford        |     2 | ARI (11 GP), CHI (18 GP)                                        |
+| Matt           | Savoie         |     2 | BUF (1 GP), EDM (4 GP)                                          |
+| Luke           | Schenn         |     2 | NSH (124 GP), WPG (15 GP)                                       |
+| Nick           | Schmaltz       |     2 | ARI (79 GP), UTA (82 GP)                                        |
+| Akira          | Schmid         |     2 | NJD (19 GP), VGK (5 GP)                                         |
+| Nate           | Schmidt        |     2 | WPG (63 GP), FLA (80 GP)                                        |
+| Cole           | Schwindt       |     2 | CGY (4 GP), VGK (42 GP)                                         |
+| Mikhail        | Sergachev      |     2 | TBL (34 GP), UTA (77 GP)                                        |
+| Kiefer         | Sherwood       |     2 | NSH (68 GP), VAN (78 GP)                                        |
+| Devin          | Shore          |     2 | SEA (21 GP), MIN (55 GP)                                        |
+| Jeff           | Skinner        |     2 | BUF (74 GP), EDM (72 GP)                                        |
+| Brady          | Skjei          |     2 | CAR (80 GP), NSH (82 GP)                                        |
+| Brendan        | Smith          |     2 | NJD (63 GP), DAL (32 GP)                                        |
+| Givani         | Smith          |     2 | SJS (42 GP), COL (7 GP)                                         |
+| Carson         | Soucy          |     2 | VAN (99 GP), NYR (16 GP)                                        |
+| Steven         | Stamkos        |     2 | TBL (79 GP), NSH (82 GP)                                        |
+| Logan          | Stankoven      |     2 | DAL (83 GP), CAR (19 GP)                                        |
+| Troy           | Stecher        |     2 | ARI (47 GP), EDM (73 GP)                                        |
+| Kevin          | Stenlund       |     2 | FLA (81 GP), UTA (82 GP)                                        |
+| Mitchell       | Stephens       |     2 | MTL (23 GP), SEA (28 GP)                                        |
+| Chandler       | Stephenson     |     2 | VGK (75 GP), SEA (78 GP)                                        |
+| Anthony        | Stolarz        |     2 | FLA (27 GP), TOR (34 GP)                                        |
+| Jack           | Studnicka      |     2 | VAN (5 GP), SJS (17 GP)                                         |
+| Nico           | Sturm          |     2 | SJS (110 GP), FLA (15 GP)                                       |
+| Ryan           | Suter          |     2 | DAL (82 GP), STL (82 GP)                                        |
+| Cam            | Talbot         |     2 | LAK (54 GP), DET (47 GP)                                        |
+| Brandon        | Tanev          |     2 | SEA (126 GP), WPG (19 GP)                                       |
+| Teuvo          | Teravainen     |     2 | CAR (76 GP), CHI (82 GP)                                        |
+| Alexandre      | Texier         |     2 | CBJ (78 GP), STL (31 GP)                                        |
+| Jack           | Thompson       |     2 | TBL (1 GP), SJS (33 GP)                                         |
+| Logan          | Thompson       |     2 | VGK (46 GP), WSH (43 GP)                                        |
+| Conor          | Timmins        |     2 | TOR (76 GP), PIT (17 GP)                                        |
+| Philip         | Tomasino       |     2 | NSH (52 GP), PIT (50 GP)                                        |
+| Jacob          | Trouba         |     2 | NYR (93 GP), ANA (53 GP)                                        |
+| Riley          | Tufte          |     2 | COL (5 GP), BOS (6 GP)                                          |
+| Linus          | Ullmark        |     2 | BOS (40 GP), OTT (44 GP)                                        |
+| Urho           | Vaakanainen    |     2 | ANA (73 GP), NYR (46 GP)                                        |
+| Juuso          | Välimäki       |     2 | ARI (68 GP), UTA (43 GP)                                        |
+| James          | van Riemsdyk   |     2 | BOS (71 GP), CBJ (71 GP)                                        |
+| Karel          | Vejmelka       |     2 | ARI (38 GP), UTA (58 GP)                                        |
+| Joseph         | Veleno         |     2 | DET (136 GP), CHI (18 GP)                                       |
+| Jimmy          | Vesey          |     2 | NYR (113 GP), COL (10 GP)                                       |
+| Matt           | Villalta       |     2 | ARI (2 GP), UTA (1 GP)                                          |
+| Oliver         | Wahlstrom      |     2 | NYI (59 GP), BOS (16 GP)                                        |
+| Austin         | Watson         |     2 | TBL (33 GP), DET (13 GP)                                        |
+| Kailer         | Yamamoto       |     2 | SEA (59 GP), UTA (12 GP)                                        |
+| Fabian         | Zetterlund     |     2 | SJS (146 GP), OTT (20 GP)                                       |
++----------------+----------------+-------+-----------------------------------------------------------------+
+(337 rows)
+
+==============================================================================
+Q3. What are the total goals, assists, and points scored by each
+    player during the 2024-25 regular season?
+Every player who played in the season is listed, including those with
+no goals or no assists (outer joins), ordered by points.
+==============================================================================
++----------------+----------------+----------+----+-------+---------+--------+
+| first_name     | last_name      | position | gp | goals | assists | points |
++----------------+----------------+----------+----+-------+---------+--------+
+| Nikita         | Kucherov       | R        | 78 |    37 |      84 |    121 |
+| Nathan         | MacKinnon      | C        | 79 |    32 |      84 |    116 |
+| Leon           | Draisaitl      | C        | 71 |    52 |      54 |    106 |
+| David          | Pastrnak       | R        | 82 |    43 |      63 |    106 |
+| Mitch          | Marner         | R        | 81 |    27 |      75 |    102 |
+| Connor         | McDavid        | C        | 67 |    26 |      74 |    100 |
+| Kyle           | Connor         | L        | 82 |    41 |      56 |     97 |
+| Jack           | Eichel         | C        | 77 |    28 |      66 |     94 |
+| Cale           | Makar          | D        | 80 |    30 |      62 |     92 |
+| Sidney         | Crosby         | C        | 80 |    33 |      58 |     91 |
+| Brandon        | Hagel          | L        | 82 |    35 |      55 |     90 |
+| Clayton        | Keller         | R        | 81 |    30 |      60 |     90 |
+| Artemi         | Panarin        | L        | 80 |    37 |      52 |     89 |
+| Nick           | Suzuki         | C        | 82 |    30 |      59 |     89 |
+| Mikko          | Rantanen       | R        | 82 |    32 |      56 |     88 |
+| Jesper         | Bratt          | L        | 81 |    21 |      67 |     88 |
+| Mark           | Scheifele      | C        | 82 |    39 |      48 |     87 |
+| William        | Nylander       | R        | 82 |    45 |      39 |     84 |
+| Martin         | Necas          | C        | 79 |    27 |      56 |     83 |
+| Brayden        | Point          | C        | 77 |    42 |      40 |     82 |
+| Matt           | Duchene        | C        | 82 |    30 |      52 |     82 |
+| Dylan          | Strome         | C        | 82 |    29 |      53 |     82 |
+| Zach           | Werenski       | D        | 81 |    23 |      59 |     82 |
+| Sam            | Reinhart       | C        | 79 |    39 |      42 |     81 |
+| Robert         | Thomas         | C        | 70 |    21 |      60 |     81 |
+| Jake           | Guentzel       | C        | 80 |    41 |      39 |     80 |
+| Jason          | Robertson      | L        | 82 |    35 |      45 |     80 |
+| Lucas          | Raymond        | L        | 82 |    27 |      53 |     80 |
+| Tim            | Stützle        | C        | 82 |    24 |      55 |     79 |
+| Auston         | Matthews       | C        | 67 |    33 |      45 |     78 |
+| Filip          | Forsberg       | L        | 82 |    31 |      45 |     76 |
+| Travis         | Konecny        | R        | 82 |    24 |      52 |     76 |
+| Quinn          | Hughes         | D        | 68 |    16 |      60 |     76 |
+| John           | Tavares        | C        | 75 |    38 |      36 |     74 |
+| Kirill         | Marchenko      | R        | 79 |    31 |      43 |     74 |
+| Sebastian      | Aho            | C        | 79 |    29 |      45 |     74 |
+| Alex           | Ovechkin       | L        | 65 |    44 |      29 |     73 |
+| Adrian         | Kempe          | R        | 81 |    35 |      38 |     73 |
+| Matt           | Boldy          | L        | 82 |    27 |      46 |     73 |
+| Tage           | Thompson       | C        | 76 |    44 |      28 |     72 |
+| Wyatt          | Johnston       | C        | 82 |    33 |      38 |     71 |
+| Aleksander     | Barkov         | C        | 67 |    20 |      51 |     71 |
+| Alex           | DeBrincat      | R        | 82 |    39 |      31 |     70 |
+| Cole           | Caufield       | R        | 82 |    37 |      33 |     70 |
+| Jordan         | Kyrou          | R        | 82 |    36 |      34 |     70 |
+| Rickard        | Rakell         | R        | 81 |    35 |      35 |     70 |
+| Dylan          | Larkin         | C        | 82 |    30 |      40 |     70 |
+| Jack           | Hughes         | C        | 62 |    27 |      43 |     70 |
+| J.T.           | Miller         | C        | 72 |    22 |      48 |     70 |
+| Nico           | Hischier       | C        | 75 |    35 |      34 |     69 |
+| JJ             | Peterka        | R        | 77 |    27 |      41 |     68 |
+| Drake          | Batherson      | R        | 82 |    26 |      42 |     68 |
+| Rasmus         | Dahlin         | D        | 73 |    17 |      51 |     68 |
+| Alex           | Tuch           | R        | 82 |    36 |      31 |     67 |
+| Nazem          | Kadri          | C        | 82 |    35 |      32 |     67 |
+| Seth           | Jarvis         | R        | 73 |    32 |      35 |     67 |
+| Roope          | Hintz          | C        | 76 |    28 |      39 |     67 |
+| Connor         | Bedard         | C        | 82 |    23 |      44 |     67 |
+| Anze           | Kopitar        | C        | 81 |    21 |      46 |     67 |
+| Mark           | Stone          | R        | 66 |    19 |      48 |     67 |
+| Evan           | Bouchard       | D        | 82 |    14 |      53 |     67 |
+| Aliaksei       | Protas         | L        | 76 |    30 |      36 |     66 |
+| Mikael         | Granlund       | C        | 83 |    22 |      44 |     66 |
+| Pierre-Luc     | Dubois         | C        | 82 |    20 |      46 |     66 |
+| Victor         | Hedman         | D        | 79 |    15 |      51 |     66 |
+| Lane           | Hutson         | D        | 82 |     6 |      60 |     66 |
+| Tom            | Wilson         | R        | 81 |    33 |      32 |     65 |
+| Bryan          | Rust           | R        | 71 |    31 |      34 |     65 |
+| Logan          | Cooley         | C        | 75 |    25 |      40 |     65 |
+| Dylan          | Holloway       | L        | 77 |    26 |      37 |     63 |
+| Matvei         | Michkov        | R        | 80 |    26 |      37 |     63 |
+| Macklin        | Celebrini      | C        | 70 |    25 |      38 |     63 |
+| Nikolaj        | Ehlers         | L        | 69 |    24 |      39 |     63 |
+| Nick           | Schmaltz       | C        | 82 |    20 |      43 |     63 |
+| Ryan           | Donato         | C        | 80 |    31 |      31 |     62 |
+| Jonathan       | Huberdeau      | L        | 81 |    28 |      34 |     62 |
+| Mika           | Zibanejad      | C        | 82 |    20 |      42 |     62 |
+| Josh           | Morrissey      | D        | 80 |    14 |      48 |     62 |
+| Tomas          | Hertl          | C        | 73 |    32 |      29 |     61 |
+| Gabriel        | Vilardi        | C        | 71 |    27 |      34 |     61 |
+| Jared          | McCann         | L        | 82 |    22 |      39 |     61 |
+| Adam           | Fox            | D        | 74 |    10 |      51 |     61 |
+| Kevin          | Fiala          | L        | 81 |    35 |      25 |     60 |
+| Dylan          | Guenther       | R        | 70 |    27 |      33 |     60 |
+| Marco          | Rossi          | C        | 82 |    24 |      36 |     60 |
+| Anthony        | Cirelli        | C        | 80 |    27 |      32 |     59 |
+| Vincent        | Trocheck       | C        | 82 |    26 |      33 |     59 |
+| Patrick        | Kane           | R        | 72 |    21 |      38 |     59 |
+| Matthew        | Knies          | L        | 78 |    29 |      29 |     58 |
+| William        | Eklund         | L        | 77 |    17 |      41 |     58 |
+| Teuvo          | Teravainen     | C        | 82 |    15 |      43 |     58 |
+| Morgan         | Geekie         | C        | 77 |    33 |      24 |     57 |
+| Bo             | Horvat         | C        | 81 |    28 |      29 |     57 |
+| Connor         | McMichael      | L        | 82 |    26 |      31 |     57 |
+| Kent           | Johnson        | C        | 68 |    24 |      33 |     57 |
+| Matthew        | Tkachuk        | L        | 52 |    22 |      35 |     57 |
+| Pavel          | Buchnevich     | L        | 76 |    20 |      37 |     57 |
+| Sean           | Monahan        | C        | 54 |    19 |      38 |     57 |
+| Jake           | Sanderson      | D        | 80 |    11 |      46 |     57 |
+| Shea           | Theodore       | D        | 67 |     7 |      50 |     57 |
+| Brock          | Nelson         | C        | 80 |    26 |      30 |     56 |
+| Kirill         | Kaprizov       | L        | 41 |    25 |      31 |     56 |
+| Jonathan       | Marchessault   | C        | 78 |    21 |      35 |     56 |
+| Brady          | Tkachuk        | L        | 72 |    29 |      26 |     55 |
+| Troy           | Terry          | R        | 77 |    21 |      34 |     55 |
+| Adam           | Fantilli       | C        | 82 |    31 |      23 |     54 |
+| Tyler          | Toffoli        | C        | 78 |    30 |      24 |     54 |
+| Anders         | Lee            | L        | 82 |    29 |      25 |     54 |
+| Quinton        | Byfield        | R        | 81 |    23 |      31 |     54 |
+| Mats           | Zuccarello     | R        | 69 |    19 |      35 |     54 |
+| Steven         | Stamkos        | C        | 82 |    27 |      26 |     53 |
+| Timo           | Meier          | R        | 80 |    26 |      27 |     53 |
+| Ryan           | O'Reilly       | C        | 79 |    21 |      32 |     53 |
+| Jason          | Zucker         | L        | 73 |    21 |      32 |     53 |
+| Ryan           | McLeod         | C        | 79 |    20 |      33 |     53 |
+| Carter         | Verhaeghe      | C        | 81 |    20 |      33 |     53 |
+| Mikhail        | Sergachev      | D        | 77 |    15 |      38 |     53 |
+| Erik           | Karlsson       | D        | 82 |    11 |      42 |     53 |
+| Pavel          | Dorofeyev      | R        | 82 |    35 |      17 |     52 |
+| Mason          | McTavish       | C        | 76 |    22 |      30 |     52 |
+| Sam            | Bennett        | C        | 76 |    25 |      26 |     51 |
+| Ivan           | Barbashev      | L        | 70 |    23 |      28 |     51 |
+| Brad           | Marchand       | L        | 71 |    23 |      28 |     51 |
+| Juraj          | Slafkovský     | L        | 79 |    18 |      33 |     51 |
+| Chandler       | Stephenson     | C        | 78 |    13 |      38 |     51 |
+| John           | Carlson        | D        | 79 |     5 |      46 |     51 |
+| Brock          | Boeser         | R        | 75 |    25 |      25 |     50 |
+| Conor          | Garland        | R        | 81 |    19 |      31 |     50 |
+| Cole           | Perfetti       | C        | 82 |    18 |      32 |     50 |
+| Brayden        | Schenn         | C        | 82 |    18 |      32 |     50 |
+| Thomas         | Harley         | D        | 78 |    16 |      34 |     50 |
+| Evgeni         | Malkin         | C        | 68 |    16 |      34 |     50 |
+| Claude         | Giroux         | R        | 81 |    15 |      35 |     50 |
+| Jaden          | Schwartz       | L        | 81 |    26 |      23 |     49 |
+| Ryan           | Nugent-Hopkins | C        | 78 |    20 |      29 |     49 |
+| Jamie          | Benn           | L        | 80 |    16 |      33 |     49 |
+| Jake           | DeBrusk        | L        | 82 |    28 |      20 |     48 |
+| Kyle           | Palmieri       | C        | 82 |    24 |      24 |     48 |
+| Andrei         | Svechnikov     | R        | 72 |    20 |      28 |     48 |
+| Matt           | Coronato       | R        | 77 |    24 |      23 |     47 |
+| Dmitri         | Voronkov       | L        | 73 |    23 |      24 |     47 |
+| Mason          | Marchment      | L        | 62 |    22 |      25 |     47 |
+| Jakob          | Chychrun       | D        | 74 |    20 |      27 |     47 |
+| Elias          | Lindholm       | C        | 82 |    17 |      30 |     47 |
+| Dylan          | Cozens         | C        | 82 |    16 |      31 |     47 |
+| Pavel          | Zacha          | C        | 82 |    14 |      33 |     47 |
+| MacKenzie      | Weegar         | D        | 81 |     8 |      39 |     47 |
+| Pius           | Suter          | C        | 81 |    25 |      21 |     46 |
+| Warren         | Foegele        | L        | 82 |    24 |      22 |     46 |
+| Tyler          | Bertuzzi       | L        | 82 |    23 |      23 |     46 |
+| Jake           | Neighbours     | L        | 82 |    22 |      24 |     46 |
+| Oliver         | Bjorkstrand    | R        | 79 |    21 |      25 |     46 |
+| Barrett        | Hayton         | C        | 82 |    20 |      26 |     46 |
+| Moritz         | Seider         | D        | 82 |     8 |      38 |     46 |
+| Artturi        | Lehkonen       | L        | 69 |    27 |      18 |     45 |
+| Frank          | Vatrano        | R        | 81 |    21 |      24 |     45 |
+| Leo            | Carlsson       | C        | 76 |    20 |      25 |     45 |
+| Will           | Cuylle         | L        | 82 |    20 |      25 |     45 |
+| Simon          | Holmstrom      | R        | 75 |    20 |      25 |     45 |
+| Will           | Smith          | C        | 74 |    18 |      27 |     45 |
+| Alexis         | Lafrenière     | L        | 82 |    17 |      28 |     45 |
+| Anton          | Lundell        | C        | 79 |    17 |      28 |     45 |
+| Sean           | Couturier      | C        | 79 |    15 |      30 |     45 |
+| Elias          | Pettersson     | C        | 64 |    15 |      30 |     45 |
+| Thomas         | Chabot         | D        | 80 |     9 |      36 |     45 |
+| Shayne         | Gostisbehere   | D        | 70 |     7 |      38 |     45 |
+| Zach           | Hyman          | L        | 73 |    27 |      17 |     44 |
+| Cutter         | Gauthier       | L        | 82 |    20 |      24 |     44 |
+| Shane          | Wright         | C        | 79 |    19 |      25 |     44 |
+| Kaapo          | Kakko          | R        | 79 |    14 |      30 |     44 |
+| Devon          | Toews          | D        | 76 |    10 |      34 |     44 |
+| Luke           | Hughes         | D        | 71 |     7 |      37 |     44 |
+| Tyson          | Foerster       | R        | 81 |    25 |      18 |     43 |
+| Matty          | Beniers        | C        | 82 |    20 |      23 |     43 |
+| Owen           | Tippett        | R        | 77 |    20 |      23 |     43 |
+| Jackson        | LaCombe        | D        | 75 |    14 |      29 |     43 |
+| Phillip        | Danault        | C        | 80 |     8 |      35 |     43 |
+| Alex           | Laferriere     | R        | 77 |    19 |      23 |     42 |
+| Taylor         | Hall           | L        | 77 |    18 |      24 |     42 |
+| Jean-Gabriel   | Pageau         | C        | 79 |    14 |      28 |     42 |
+| Stefan         | Noesen         | R        | 78 |    22 |      19 |     41 |
+| Nick           | Paul           | L        | 76 |    22 |      19 |     41 |
+| Fabian         | Zetterlund     | L        | 84 |    19 |      22 |     41 |
+| Brandon        | Montour        | D        | 81 |    18 |      23 |     41 |
+| Bobby          | Brink          | R        | 79 |    12 |      29 |     41 |
+| Ryan           | Strome         | C        | 82 |    10 |      31 |     41 |
+| Morgan         | Rielly         | D        | 82 |     7 |      34 |     41 |
+| Brett          | Howden         | C        | 80 |    23 |      17 |     40 |
+| Evgenii        | Dadonov        | L        | 80 |    20 |      20 |     40 |
+| Kiefer         | Sherwood       | L        | 78 |    19 |      21 |     40 |
+| Trevor         | Moore          | L        | 71 |    18 |      22 |     40 |
+| Casey          | Mittelstadt    | C        | 81 |    15 |      25 |     40 |
+| Reilly         | Smith          | R        | 79 |    13 |      27 |     40 |
+| Cam            | Fowler         | D        | 68 |     9 |      31 |     40 |
+| Dougie         | Hamilton       | D        | 64 |     9 |      31 |     40 |
+| Owen           | Power          | D        | 79 |     7 |      33 |     40 |
+| Jake           | Walman         | D        | 65 |     7 |      33 |     40 |
+| Matt           | Grzelcyk       | D        | 82 |     1 |      39 |     40 |
+| Jack           | Roslovic       | C        | 81 |    22 |      17 |     39 |
+| Blake          | Coleman        | L        | 82 |    15 |      24 |     39 |
+| Jack           | Quinn          | R        | 74 |    15 |      24 |     39 |
+| Vince          | Dunn           | D        | 62 |    11 |      28 |     39 |
+| Noah           | Dobson         | D        | 71 |    10 |      29 |     39 |
+| Noah           | Hanifin        | D        | 80 |    10 |      29 |     39 |
+| Neal           | Pionk          | D        | 69 |    10 |      29 |     39 |
+| Brendan        | Gallagher      | R        | 82 |    21 |      17 |     38 |
+| Michael        | Bunting        | L        | 76 |    19 |      19 |     38 |
+| Logan          | Stankoven      | C        | 78 |    14 |      24 |     38 |
+| Vladislav      | Namestnikov    | C        | 78 |    11 |      27 |     38 |
+| Roman          | Josi           | D        | 53 |     9 |      29 |     38 |
+| Bowen          | Byram          | D        | 82 |     7 |      31 |     38 |
+| Shane          | Pinto          | C        | 70 |    21 |      16 |     37 |
+| Marco          | Kasper         | C        | 77 |    19 |      18 |     37 |
+| Alex           | Killorn        | L        | 82 |    19 |      18 |     37 |
+| Frederick      | Gaudreau       | C        | 82 |    18 |      19 |     37 |
+| Nino           | Niederreiter   | R        | 82 |    17 |      20 |     37 |
+| Noah           | Cates          | L        | 78 |    16 |      21 |     37 |
+| Morgan         | Frost          | C        | 81 |    14 |      23 |     37 |
+| Jonathan       | Drouin         | L        | 43 |    11 |      26 |     37 |
+| Andrei         | Kuzmenko       | L        | 66 |    11 |      26 |     37 |
+| Andre          | Burakovsky     | L        | 79 |    10 |      27 |     37 |
+| Darren         | Raddysh        | D        | 73 |     6 |      31 |     37 |
+| Zachary        | Bolduc         | R        | 72 |    19 |      17 |     36 |
+| Dawson         | Mercer         | C        | 82 |    19 |      17 |     36 |
+| Colton         | Parayko        | D        | 64 |    16 |      20 |     36 |
+| James          | van Riemsdyk   | L        | 71 |    16 |      20 |     36 |
+| Jordan         | Martinook      | L        | 79 |    15 |      21 |     36 |
+| Jake           | Evans          | C        | 82 |    13 |      23 |     36 |
+| Jordan         | Staal          | C        | 75 |    13 |      23 |     36 |
+| Seth           | Jones          | D        | 63 |     9 |      27 |     36 |
+| Eeli           | Tolvanen       | R        | 81 |    23 |      12 |     35 |
+| Josh           | Norris         | C        | 56 |    21 |      14 |     35 |
+| Charlie        | Coyle          | C        | 83 |    17 |      18 |     35 |
+| Nick           | Foligno        | L        | 78 |    15 |      20 |     35 |
+| Maxim          | Tsyplakov      | R        | 77 |    10 |      25 |     35 |
+| Alexander      | Wennberg       | C        | 77 |    10 |      25 |     35 |
+| Valeri         | Nichushkin     | R        | 43 |    21 |      13 |     34 |
+| Bobby          | McMann         | C        | 74 |    20 |      14 |     34 |
+| Ilya           | Mikheyev       | R        | 80 |    20 |      14 |     34 |
+| Jackson        | Blake          | R        | 80 |    17 |      17 |     34 |
+| Adam           | Lowry          | C        | 73 |    16 |      18 |     34 |
+| Ridly          | Greig          | C        | 78 |    13 |      21 |     34 |
+| Marcus         | Johansson      | L        | 72 |    11 |      23 |     34 |
+| Patrik         | Laine          | L        | 52 |    20 |      13 |     33 |
+| Christian      | Dvorak         | C        | 82 |    12 |      21 |     33 |
+| Jesperi        | Kotkaniemi     | C        | 78 |    12 |      21 |     33 |
+| Cole           | Sillinger      | C        | 66 |    11 |      22 |     33 |
+| Vladimir       | Tarasenko      | R        | 80 |    11 |      22 |     33 |
+| Brady          | Skjei          | D        | 82 |    10 |      23 |     33 |
+| Mattias        | Ekholm         | D        | 65 |     9 |      24 |     33 |
+| Max            | Domi           | C        | 74 |     8 |      25 |     33 |
+| Ivan           | Provorov       | D        | 82 |     7 |      26 |     33 |
+| Brandt         | Clarke         | D        | 78 |     5 |      28 |     33 |
+| Filip          | Hronek         | D        | 61 |     5 |      28 |     33 |
+| Mason          | Lohrei         | D        | 77 |     5 |      28 |     33 |
+| Darnell        | Nurse          | D        | 76 |     5 |      28 |     33 |
+| Alex           | Pietrangelo    | D        | 71 |     4 |      29 |     33 |
+| Aaron          | Ekblad         | D        | 56 |     3 |      30 |     33 |
+| Mathieu        | Olivier        | R        | 82 |    18 |      14 |     32 |
+| Yegor          | Sharangovich   | C        | 73 |    17 |      15 |     32 |
+| Mikael         | Backlund       | C        | 76 |    15 |      17 |     32 |
+| Evan           | Rodrigues      | C        | 82 |    15 |      17 |     32 |
+| Eric           | Robinson       | L        | 82 |    14 |      18 |     32 |
+| Trevor         | Zegras         | C        | 57 |    12 |      20 |     32 |
+| J.T.           | Compher        | L        | 76 |    11 |      21 |     32 |
+| Luke           | Evangelista    | R        | 68 |    10 |      22 |     32 |
+| Jared          | Spurgeon       | D        | 66 |     7 |      25 |     32 |
+| Justin         | Faulk          | D        | 78 |     4 |      28 |     32 |
+| Alex           | Iafallo        | L        | 82 |    15 |      16 |     31 |
+| Nicolas        | Roy            | C        | 71 |    15 |      16 |     31 |
+| Mackie         | Samoskevich    | R        | 72 |    15 |      16 |     31 |
+| Scott          | Laughton       | C        | 80 |    13 |      18 |     31 |
+| Ryan           | Poehling       | C        | 68 |    12 |      19 |     31 |
+| Rasmus         | Andersson      | D        | 81 |    11 |      20 |     31 |
+| Gustav         | Forsling       | D        | 80 |    11 |      20 |     31 |
+| Simon          | Edvinsson      | D        | 78 |     7 |      24 |     31 |
+| Yanni          | Gourde         | C        | 57 |     7 |      24 |     31 |
+| Mike           | Matheson       | D        | 80 |     6 |      25 |     31 |
+| Ryan           | McDonagh       | D        | 82 |     4 |      27 |     31 |
+| Chris          | Kreider        | L        | 68 |    22 |       8 |     30 |
+| Corey          | Perry          | R        | 81 |    19 |      11 |     30 |
+| Connor         | Brown          | R        | 82 |    13 |      17 |     30 |
+| Brandon        | Saad           | L        | 72 |    13 |      17 |     30 |
+| Keegan         | Kolesar        | R        | 82 |    12 |      18 |     30 |
+| Kris           | Letang         | D        | 74 |     9 |      21 |     30 |
+| Travis         | Sanheim        | D        | 82 |     8 |      22 |     30 |
+| Vladislav      | Gavrikov       | D        | 82 |     5 |      25 |     30 |
+| Rasmus         | Sandin         | D        | 82 |     4 |      26 |     30 |
+| Alex           | Vlasic         | D        | 82 |     4 |      26 |     30 |
+| Ross           | Colton         | C        | 61 |    16 |      13 |     29 |
+| Jeff           | Skinner        | L        | 72 |    16 |      13 |     29 |
+| Victor         | Olofsson       | L        | 56 |    15 |      14 |     29 |
+| Joel           | Eriksson Ek    | C        | 46 |    14 |      15 |     29 |
+| Marcus         | Foligno        | L        | 77 |    14 |      15 |     29 |
+| Joel           | Armia          | R        | 81 |    11 |      18 |     29 |
+| Brock          | Faber          | D        | 78 |    10 |      19 |     29 |
+| Danton         | Heinen         | L        | 79 |     9 |      20 |     29 |
+| William        | Karlsson       | C        | 53 |     9 |      20 |     29 |
+| Philip         | Broberg        | D        | 68 |     8 |      21 |     29 |
+| Michael        | Kesselring     | D        | 82 |     7 |      22 |     29 |
+| Brent          | Burns          | D        | 82 |     6 |      23 |     29 |
+| Oliver         | Ekman-Larsson  | D        | 77 |     4 |      25 |     29 |
+| Marcus         | Pettersson     | D        | 78 |     4 |      25 |     29 |
+| Ondrej         | Palat          | L        | 77 |    15 |      13 |     28 |
+| Andrew         | Mangiapane     | L        | 81 |    14 |      14 |     28 |
+| Kevin          | Stenlund       | C        | 82 |    14 |      14 |     28 |
+| Alexander      | Kerfoot        | C        | 81 |    11 |      17 |     28 |
+| Gustav         | Nyquist        | R        | 79 |    11 |      17 |     28 |
+| Zach           | Benson         | L        | 75 |    10 |      18 |     28 |
+| Peyton         | Krebs          | C        | 81 |    10 |      18 |     28 |
+| Adam           | Larsson        | D        | 82 |     7 |      21 |     28 |
+| Dmitry         | Orlov          | D        | 76 |     6 |      22 |     28 |
+| Jordan         | Spence         | D        | 79 |     4 |      24 |     28 |
+| Josh           | Anderson       | R        | 81 |    15 |      12 |     27 |
+| Viktor         | Arvidsson      | L        | 67 |    15 |      12 |     27 |
+| Nic            | Dowd           | C        | 82 |    14 |      13 |     27 |
+| Jack           | McBain         | C        | 82 |    13 |      14 |     27 |
+| Connor         | Zary           | C        | 54 |    13 |      14 |     27 |
+| Adam           | Henrique       | C        | 81 |    12 |      15 |     27 |
+| Tanner         | Pearson        | L        | 78 |    12 |      15 |     27 |
+| Michael        | Amadio         | R        | 72 |    11 |      16 |     27 |
+| K'Andre        | Miller         | D        | 74 |     7 |      20 |     27 |
+| Taylor         | Raddysh        | R        | 80 |     7 |      20 |     27 |
+| Jaccob         | Slavin         | D        | 80 |     6 |      21 |     27 |
+| Adam           | Gaudette       | R        | 81 |    19 |       7 |     26 |
+| Alex           | Newhook        | C        | 82 |    15 |      11 |     26 |
+| Filip          | Chytil         | C        | 56 |    13 |      13 |     26 |
+| Frank          | Nazar          | C        | 53 |    12 |      14 |     26 |
+| Ryan           | Hartman        | R        | 69 |    11 |      15 |     26 |
+| Jordan         | Eberle         | R        | 42 |     9 |      17 |     26 |
+| Dante          | Fabbro         | D        | 68 |     9 |      17 |     26 |
+| Teddy          | Blueger        | C        | 82 |     8 |      18 |     26 |
+| Esa            | Lindell        | D        | 80 |     5 |      21 |     26 |
+| Anthony        | Beauvillier    | R        | 81 |    15 |      10 |     25 |
+| Mavrik         | Bourque        | C        | 73 |    11 |      14 |     25 |
+| Joel           | Farabee        | L        | 81 |    11 |      14 |     25 |
+| Drew           | O'Connor       | L        | 84 |    10 |      15 |     25 |
+| Alex           | Turcotte       | C        | 68 |     9 |      16 |     25 |
+| Nils           | Hoglander      | L        | 72 |     8 |      17 |     25 |
+| Brett          | Kulak          | D        | 82 |     7 |      18 |     25 |
+| Damon          | Severson       | D        | 70 |     6 |      19 |     25 |
+| Sam            | Steel          | C        | 79 |     6 |      19 |     25 |
+| Ryker          | Evans          | D        | 73 |     5 |      20 |     25 |
+| Martin         | Fehérváry      | D        | 81 |     5 |      20 |     25 |
+| Miro           | Heiskanen      | D        | 50 |     5 |      20 |     25 |
+| Martin         | Pospisil       | C        | 81 |     4 |      21 |     25 |
+| Alexandre      | Carrier        | D        | 79 |     3 |      22 |     25 |
+| Jiri           | Kulich         | C        | 62 |    15 |       9 |     24 |
+| Jonatan        | Berggren       | R        | 75 |    12 |      12 |     24 |
+| Philip         | Tomasino       | R        | 61 |    11 |      13 |     24 |
+| Eetu           | Luostarinen    | C        | 80 |     9 |      15 |     24 |
+| Vasily         | Podkolzin      | R        | 82 |     8 |      16 |     24 |
+| Mikey          | Anderson       | D        | 77 |     6 |      18 |     24 |
+| Tyler          | Myers          | D        | 71 |     6 |      18 |     24 |
+| Cody           | Ceci           | D        | 85 |     4 |      20 |     24 |
+| Samuel         | Girard         | D        | 73 |     3 |      21 |     24 |
+| Matt           | Roy            | D        | 69 |     3 |      21 |     24 |
+| Joel           | Kiviranta      | L        | 79 |    16 |       7 |     23 |
+| Kevin          | Hayes          | R        | 64 |    13 |      10 |     23 |
+| Jesper         | Boqvist        | C        | 78 |    12 |      11 |     23 |
+| Andrew         | Copp           | C        | 56 |    10 |      13 |     23 |
+| Charlie        | McAvoy         | D        | 50 |     7 |      16 |     23 |
+| Ryan           | Pulock         | D        | 74 |     5 |      18 |     23 |
+| Jake           | McCabe         | D        | 66 |     2 |      21 |     23 |
+| Paul           | Cotter         | L        | 79 |    16 |       6 |     22 |
+| Nick           | Robertson      | L        | 69 |    15 |       7 |     22 |
+| Tommy          | Novak          | C        | 54 |    13 |       9 |     22 |
+| Justin         | Brazeau        | R        | 76 |    11 |      11 |     22 |
+| Mason          | Appleton       | C        | 71 |    10 |      12 |     22 |
+| Kirby          | Dach           | C        | 57 |    10 |      12 |     22 |
+| Lars           | Eller          | C        | 80 |    10 |      12 |     22 |
+| Brandon        | Tanev          | L        | 79 |    10 |      12 |     22 |
+| Lukas          | Reichel        | L        | 70 |     8 |      14 |     22 |
+| Cody           | Glass          | C        | 65 |     6 |      16 |     22 |
+| Niko           | Mikkola        | D        | 76 |     6 |      16 |     22 |
+| Ryan           | Lindgren       | D        | 72 |     4 |      18 |     22 |
+| Nikita         | Zadorov        | D        | 81 |     4 |      18 |     22 |
+| Brian          | Dumoulin       | D        | 80 |     3 |      19 |     22 |
+| Erik           | Haula          | L        | 69 |    11 |      10 |     21 |
+| Michael        | Rasmussen      | C        | 77 |    11 |      10 |     21 |
+| Garnet         | Hathaway       | R        | 67 |    10 |      11 |     21 |
+| Logan          | O'Connor       | R        | 80 |    10 |      11 |     21 |
+| Justin         | Danforth       | R        | 61 |     9 |      12 |     21 |
+| Brandon        | Duhaime        | L        | 82 |     9 |      12 |     21 |
+| Tyler          | Seguin         | C        | 20 |     9 |      12 |     21 |
+| Jake           | Middleton      | D        | 67 |     8 |      13 |     21 |
+| Colton         | Sissons        | C        | 72 |     7 |      14 |     21 |
+| Braden         | Schneider      | D        | 80 |     6 |      15 |     21 |
+| Erik           | Cernak         | D        | 76 |     3 |      18 |     21 |
+| Nick           | Jensen         | D        | 71 |     3 |      18 |     21 |
+| Trevor         | van Riemsdyk   | D        | 82 |     1 |      20 |     21 |
+| Adam           | Pelech         | D        | 60 |     0 |      21 |     21 |
+| Blake          | Lizotte        | C        | 59 |    11 |       9 |     20 |
+| Gage           | Goncalves      | C        | 60 |     8 |      12 |     20 |
+| Jamie          | Drysdale       | D        | 70 |     7 |      13 |     20 |
+| Nikolai        | Kovalenko      | R        | 57 |     7 |      13 |     20 |
+| Olen           | Zellweger      | D        | 62 |     7 |      13 |     20 |
+| Mathew         | Barzal         | C        | 30 |     6 |      14 |     20 |
+| Sam            | Carrick        | C        | 80 |     6 |      14 |     20 |
+| Joel           | Edmundson      | D        | 73 |     6 |      14 |     20 |
+| Dylan          | Samberg        | D        | 60 |     6 |      14 |     20 |
+| Oskar          | Sundqvist      | C        | 67 |     6 |      14 |     20 |
+| Brayden        | McNabb         | D        | 82 |     5 |      15 |     20 |
+| Jonas          | Brodin         | D        | 50 |     4 |      16 |     20 |
+| Alexander      | Romanov        | D        | 64 |     4 |      16 |     20 |
+| Kevin          | Bahl           | D        | 73 |     3 |      17 |     20 |
+| Nick           | Seeler         | D        | 77 |     3 |      17 |     20 |
+| Jonny          | Brodzinski     | C        | 51 |    12 |       7 |     19 |
+| Nick           | Bjugstad       | C        | 66 |     8 |      11 |     19 |
+| Parker         | Kelly          | C        | 80 |     8 |      11 |     19 |
+| Steven         | Lorentz        | C        | 80 |     8 |      11 |     19 |
+| Michael        | Carcone        | L        | 53 |     7 |      12 |     19 |
+| Josh           | Doan           | R        | 51 |     7 |      12 |     19 |
+| Pontus         | Holmberg       | R        | 68 |     7 |      12 |     19 |
+| Boone          | Jenner         | C        | 26 |     7 |      12 |     19 |
+| Jakob          | Pelletier      | L        | 49 |     7 |      12 |     19 |
+| Nick           | Perbix         | D        | 74 |     6 |      13 |     19 |
+| Patrick        | Maroon         | L        | 68 |     5 |      14 |     19 |
+| Pavel          | Mintyukov      | D        | 68 |     5 |      14 |     19 |
+| Nate           | Schmidt        | D        | 80 |     5 |      14 |     19 |
+| Tony           | DeAngelo       | D        | 35 |     4 |      15 |     19 |
+| Rasmus         | Ristolainen    | D        | 63 |     4 |      15 |     19 |
+| Dylan          | DeMelo         | D        | 82 |     3 |      16 |     19 |
+| Connor         | Murphy         | D        | 68 |     2 |      17 |     19 |
+| Emil           | Lilleberg      | D        | 76 |     1 |      18 |     19 |
+| Mitchell       | Chaffee        | R        | 66 |    12 |       6 |     18 |
+| Lawson         | Crouse         | L        | 81 |    12 |       6 |     18 |
+| Luke           | Kunin          | C        | 75 |    11 |       7 |     18 |
+| Emil           | Heineman       | L        | 62 |    10 |       8 |     18 |
+| Craig          | Smith          | C        | 59 |     9 |       9 |     18 |
+| Jack           | Drury          | C        | 72 |     8 |      10 |     18 |
+| Matias         | Maccelli       | L        | 55 |     8 |      10 |     18 |
+| Jalen          | Chatfield      | D        | 79 |     7 |      11 |     18 |
+| Kaiden         | Guhle          | D        | 55 |     6 |      12 |     18 |
+| Uvis           | Balinskis      | D        | 76 |     4 |      14 |     18 |
+| Alexey         | Toropchenko    | R        | 80 |     4 |      14 |     18 |
+| Chris          | Tanev          | D        | 75 |     3 |      15 |     18 |
+| Erik           | Gustafsson     | D        | 60 |     2 |      16 |     18 |
+| Mattias        | Janmark        | C        | 80 |     2 |      16 |     18 |
+| Olli           | Maatta         | D        | 77 |     2 |      16 |     18 |
+| Mark           | Jankowski      | L        | 60 |    12 |       5 |     17 |
+| Cole           | Koepke         | L        | 73 |    10 |       7 |     17 |
+| Fedor          | Svechkov       | C        | 52 |     8 |       9 |     17 |
+| Joseph         | Veleno         | C        | 74 |     8 |       9 |     17 |
+| Casey          | Cizikas        | C        | 82 |     7 |      10 |     17 |
+| Tomas          | Tatar          | L        | 74 |     7 |      10 |     17 |
+| Zachary        | Aston-Reese    | L        | 79 |     6 |      11 |     17 |
+| Colin          | Blackwell      | C        | 63 |     6 |      11 |     17 |
+| A.J.           | Greer          | L        | 81 |     6 |      11 |     17 |
+| Sean           | Kuraly         | C        | 82 |     6 |      11 |     17 |
+| Timothy        | Liljegren      | D        | 68 |     6 |      11 |     17 |
+| Mario          | Ferraro        | D        | 78 |     5 |      12 |     17 |
+| Brett          | Leason         | R        | 62 |     5 |      12 |     17 |
+| Drew           | Doughty        | D        | 30 |     4 |      13 |     17 |
+| Jamie          | Oleksiak       | D        | 82 |     4 |      13 |     17 |
+| Cam            | York           | D        | 67 |     4 |      13 |     17 |
+| Brett          | Pesce          | D        | 72 |     3 |      14 |     17 |
+| Ian            | Cole           | D        | 82 |     1 |      16 |     17 |
+| Johnathan      | Kovacevic      | D        | 81 |     1 |      16 |     17 |
+| Andrew         | Peeke          | D        | 76 |     1 |      16 |     17 |
+| Michael        | Eyssimont      | C        | 77 |     9 |       7 |     16 |
+| David          | Perron         | L        | 43 |     9 |       7 |     16 |
+| Robby          | Fabbri         | C        | 44 |     8 |       8 |     16 |
+| Nathan         | Walker         | L        | 73 |     8 |       8 |     16 |
+| Jason          | Dickinson      | C        | 59 |     7 |       9 |     16 |
+| Juuso          | Parssinen      | C        | 48 |     6 |      10 |     16 |
+| Sean           | Walker         | D        | 82 |     5 |      11 |     16 |
+| Oskar          | Bäck           | C        | 73 |     4 |      12 |     16 |
+| Nick           | Blankenburg    | D        | 60 |     4 |      12 |     16 |
+| Zach           | Bogosian       | D        | 81 |     4 |      12 |     16 |
+| Brenden        | Dillon         | D        | 82 |     2 |      14 |     16 |
+| Urho           | Vaakanainen    | D        | 51 |     2 |      14 |     16 |
+| Connor         | Clifton        | D        | 73 |     1 |      15 |     16 |
+| Radko          | Gudas          | D        | 81 |     1 |      15 |     16 |
+| Morgan         | Barron         | C        | 74 |     8 |       7 |     15 |
+| Pierre         | Engvall        | L        | 62 |     8 |       7 |     15 |
+| Trent          | Frederic       | C        | 58 |     8 |       7 |     15 |
+| Egor           | Chinakhov      | R        | 30 |     7 |       8 |     15 |
+| Yakov          | Trenin         | C        | 76 |     7 |       8 |     15 |
+| Nick           | Cousins        | C        | 50 |     6 |       9 |     15 |
+| Will           | Borgen         | D        | 84 |     5 |      10 |     15 |
+| Radek          | Faksa          | C        | 70 |     5 |      10 |     15 |
+| Zachary        | L'Heureux      | L        | 62 |     5 |      10 |     15 |
+| Sam            | Malinski       | D        | 76 |     5 |      10 |     15 |
+| Isac           | Lundeström     | C        | 79 |     4 |      11 |     15 |
+| Colin          | Miller         | D        | 60 |     4 |      11 |     15 |
+| Conor          | Timmins        | D        | 68 |     3 |      12 |     15 |
+| Egor           | Zamula         | D        | 63 |     3 |      12 |     15 |
+| Ryan           | Suter          | D        | 82 |     2 |      13 |     15 |
+| Josh           | Manson         | D        | 48 |     1 |      14 |     15 |
+| David          | Savard         | D        | 75 |     1 |      14 |     15 |
+| Jakub          | Vrana          | L        | 39 |     9 |       5 |     14 |
+| Conor          | Geekie         | C        | 52 |     8 |       6 |     14 |
+| Dakota         | Joshua         | C        | 57 |     7 |       7 |     14 |
+| Philipp        | Kurashev       | C        | 51 |     7 |       7 |     14 |
+| Nico           | Sturm          | C        | 62 |     7 |       7 |     14 |
+| Kasperi        | Kapanen        | R        | 67 |     6 |       8 |     14 |
+| Mark           | Kastelic       | C        | 61 |     5 |       9 |     14 |
+| Michael        | McCarron       | C        | 74 |     5 |       9 |     14 |
+| Adam           | Boqvist        | D        | 35 |     4 |      10 |     14 |
+| Mathieu        | Joseph         | R        | 60 |     4 |      10 |     14 |
+| Mattias        | Samuelsson     | D        | 62 |     4 |      10 |     14 |
+| J.J.           | Moser          | D        | 54 |     2 |      12 |     14 |
+| Ilya           | Lyubushkin     | D        | 80 |     1 |      13 |     14 |
+| John           | Marino         | D        | 35 |     1 |      13 |     14 |
+| Logan          | Stanley        | D        | 63 |     1 |      13 |     14 |
+| Jacob          | Trouba         | D        | 77 |     1 |      13 |     14 |
+| Tanner         | Jeannot        | L        | 67 |     7 |       6 |     13 |
+| Justin         | Barron         | D        | 62 |     6 |       7 |     13 |
+| Tye            | Kartye         | L        | 63 |     6 |       7 |     13 |
+| David          | Kampf          | C        | 59 |     5 |       8 |     13 |
+| Max            | Pacioretty     | L        | 37 |     5 |       8 |     13 |
+| Ben            | Chiarot        | D        | 81 |     4 |       9 |     13 |
+| Drew           | Helleson       | D        | 56 |     4 |       9 |     13 |
+| Dmitry         | Kulikov        | D        | 70 |     4 |       9 |     13 |
+| Denton         | Mateychuk      | D        | 45 |     4 |       9 |     13 |
+| Carson         | Soucy          | D        | 75 |     4 |       9 |     13 |
+| Zach           | Whitecloud     | D        | 74 |     4 |       9 |     13 |
+| Ryan           | Lomberg        | L        | 80 |     3 |      10 |     13 |
+| Ty             | Emberson       | D        | 76 |     2 |      11 |     13 |
+| Jayden         | Struble        | D        | 56 |     2 |      11 |     13 |
+| Artem          | Zub            | D        | 56 |     2 |      11 |     13 |
+| Sam            | Colangelo      | R        | 32 |    10 |       2 |     12 |
+| Trevor         | Lewis          | C        | 60 |     6 |       6 |     12 |
+| Noel           | Acciari        | C        | 79 |     5 |       7 |     12 |
+| Nicolas        | Hague          | D        | 68 |     5 |       7 |     12 |
+| Marat          | Khusnutdinov   | C        | 75 |     5 |       7 |     12 |
+| Alec           | Martinez       | D        | 44 |     5 |       7 |     12 |
+| Alexander      | Holtz          | R        | 53 |     4 |       8 |     12 |
+| Cole           | Smith          | R        | 71 |     4 |       8 |     12 |
+| Brayden        | Pachal         | D        | 76 |     3 |       9 |     12 |
+| Declan         | Chisholm       | D        | 66 |     2 |      10 |     12 |
+| Kevin          | Labanc         | R        | 34 |     2 |      10 |     12 |
+| Henry          | Thrun          | D        | 60 |     2 |      10 |     12 |
+| Brandon        | Carlo          | D        | 83 |     1 |      11 |     12 |
+| Anthony        | Duclair        | L        | 44 |     7 |       4 |     11 |
+| Aatu           | Räty           | C        | 33 |     7 |       4 |     11 |
+| Alexandre      | Texier         | L        | 31 |     6 |       5 |     11 |
+| Collin         | Graf           | R        | 33 |     5 |       6 |     11 |
+| Jakub          | Lauko          | C        | 56 |     5 |       6 |     11 |
+| William        | Carrier        | L        | 43 |     4 |       7 |     11 |
+| Sean           | Durzi          | D        | 30 |     4 |       7 |     11 |
+| Kyle           | MacLean        | C        | 81 |     4 |       7 |     11 |
+| Elmer          | Soderblom      | L        | 26 |     4 |       7 |     11 |
+| John           | Beecher        | C        | 78 |     3 |       8 |     11 |
+| Derek          | Forbort        | D        | 54 |     2 |       9 |     11 |
+| Zac            | Jones          | D        | 46 |     1 |      10 |     11 |
+| Matthew        | Poitras        | C        | 33 |     1 |      10 |     11 |
+| Brett          | Berard         | L        | 35 |     6 |       4 |     10 |
+| Adam           | Klapka         | R        | 31 |     6 |       4 |     10 |
+| Vinnie         | Hinostroza     | C        | 38 |     5 |       5 |     10 |
+| Kevin          | Rooney         | C        | 70 |     5 |       5 |     10 |
+| Nathan         | Bastian        | R        | 59 |     4 |       6 |     10 |
+| Connor         | Dewar          | C        | 48 |     4 |       6 |     10 |
+| Tyler          | Kleven         | D        | 79 |     4 |       6 |     10 |
+| Beck           | Malenstyn      | L        | 76 |     4 |       6 |     10 |
+| Jordan         | Oesterle       | D        | 37 |     4 |       6 |     10 |
+| Jesse          | Puljujarvi     | R        | 31 |     4 |       6 |     10 |
+| Jack           | Thompson       | D        | 31 |     4 |       6 |     10 |
+| Dennis         | Cholowski      | D        | 39 |     3 |       7 |     10 |
+| Henri          | Jokiharju      | D        | 60 |     3 |       7 |     10 |
+| TJ             | Brodie         | D        | 54 |     2 |       8 |     10 |
+| Simon          | Benoit         | D        | 78 |     1 |       9 |     10 |
+| Mathew         | Dumba          | D        | 63 |     1 |       9 |     10 |
+| Kaedan         | Korczak        | D        | 40 |     0 |      10 |     10 |
+| Marc           | Gatcomb        | C        | 39 |     8 |       1 |      9 |
+| Adam           | Edstrom        | C        | 51 |     5 |       4 |      9 |
+| Cam            | Atkinson       | R        | 39 |     4 |       5 |      9 |
+| Lian           | Bichsel        | D        | 38 |     4 |       5 |      9 |
+| Tyson          | Jost           | C        | 39 |     4 |       5 |      9 |
+| Tyler          | Motte          | C        | 55 |     4 |       5 |      9 |
+| Carl           | Grundstrom     | R        | 56 |     3 |       6 |      9 |
+| Albert         | Johansson      | D        | 61 |     3 |       6 |      9 |
+| Scott          | Mayfield       | D        | 66 |     3 |       6 |      9 |
+| Jan            | Rutta          | D        | 54 |     3 |       6 |      9 |
+| Marc           | Del Gaizo      | D        | 46 |     2 |       7 |      9 |
+| Joel           | Hanley         | D        | 53 |     2 |       7 |      9 |
+| Daniil         | Miromanov      | D        | 44 |     2 |       7 |      9 |
+| Shakir         | Mukhamadullin  | D        | 30 |     2 |       7 |      9 |
+| Scott          | Perunovich     | D        | 35 |     2 |       7 |      9 |
+| Jonas          | Siegenthaler   | D        | 55 |     2 |       7 |      9 |
+| Tomas          | Nosek          | L        | 59 |     1 |       8 |      9 |
+| Josh           | Mahura         | D        | 64 |     0 |       9 |      9 |
+| Barclay        | Goodrow        | C        | 77 |     5 |       3 |      8 |
+| Ivan           | Ivan           | C        | 40 |     5 |       3 |      8 |
+| Rasmus         | Kupari         | C        | 59 |     5 |       3 |      8 |
+| Jimmy          | Vesey          | L        | 43 |     5 |       3 |      8 |
+| Seamus         | Casey          | D        | 14 |     4 |       4 |      8 |
+| Wyatt          | Kaiser         | D        | 57 |     4 |       4 |      8 |
+| Brock          | McGinn         | L        | 26 |     4 |       4 |      8 |
+| Miles          | Wood           | L        | 37 |     4 |       4 |      8 |
+| Erik           | Brannstrom     | D        | 28 |     3 |       5 |      8 |
+| Jordan         | Greenway       | L        | 34 |     3 |       5 |      8 |
+| Matt           | Rempe          | C        | 42 |     3 |       5 |      8 |
+| Jacob          | Bernard-Docker | D        | 40 |     2 |       6 |      8 |
+| Luca           | Del Bel Belluz | C        | 15 |     2 |       6 |      8 |
+| Justin         | Holl           | D        | 73 |     2 |       6 |      8 |
+| Justin         | Kirkland       | C        | 21 |     2 |       6 |      8 |
+| Victor         | Mancini        | D        | 31 |     2 |       6 |      8 |
+| Nolan          | Allan          | D        | 43 |     1 |       7 |      8 |
+| Jake           | Christiansen   | D        | 68 |     1 |       7 |      8 |
+| Ty             | Dellandrea     | C        | 68 |     1 |       7 |      8 |
+| Jacob          | Moverare       | D        | 49 |     1 |       7 |      8 |
+| Jeff           | Petry          | D        | 44 |     1 |       7 |      8 |
+| Cole           | Schwindt       | R        | 42 |     1 |       7 |      8 |
+| Calvin         | de Haan        | D        | 47 |     0 |       8 |      8 |
+| Hendrix        | Lapierre       | C        | 27 |     0 |       8 |      8 |
+| Ethen          | Frank          | R        | 24 |     4 |       3 |      7 |
+| Luke           | Glendening     | C        | 77 |     4 |       3 |      7 |
+| Noah           | Gregor         | L        | 52 |     4 |       3 |      7 |
+| Samuel         | Helenius       | C        | 50 |     4 |       3 |      7 |
+| Sam            | Lafferty       | C        | 60 |     4 |       3 |      7 |
+| Anthony        | Mantha         | R        | 13 |     4 |       3 |      7 |
+| Mikael         | Pyyhtia        | L        | 47 |     4 |       3 |      7 |
+| Hampus         | Lindholm       | D        | 17 |     3 |       4 |      7 |
+| Max            | Sasson         | C        | 29 |     3 |       4 |      7 |
+| Troy           | Stecher        | D        | 66 |     3 |       4 |      7 |
+| Tyler          | Tucker         | D        | 38 |     3 |       4 |      7 |
+| Jake           | Bean           | D        | 64 |     2 |       5 |      7 |
+| Colton         | Dach           | C        | 25 |     2 |       5 |      7 |
+| Justin         | Dowling        | C        | 52 |     2 |       5 |      7 |
+| Vladislav      | Kolyachonok    | D        | 35 |     2 |       5 |      7 |
+| Daniel         | Sprong         | R        | 30 |     2 |       5 |      7 |
+| Emil           | Andrae         | D        | 42 |     1 |       6 |      7 |
+| Christian      | Fischer        | R        | 46 |     1 |       6 |      7 |
+| Travis         | Hamonic        | D        | 59 |     1 |       6 |      7 |
+| Calle          | Jarnkrok       | C        | 19 |     1 |       6 |      7 |
+| Klim           | Kostin         | C        | 35 |     1 |       6 |      7 |
+| Luke           | Schenn         | D        | 76 |     1 |       6 |      7 |
+| Parker         | Wotherspoon    | D        | 55 |     1 |       6 |      7 |
+| Jacob          | Bryson         | D        | 48 |     0 |       7 |      7 |
+| Haydn          | Fleury         | D        | 39 |     0 |       7 |      7 |
+| Ville          | Koivunen       | R        |  8 |     0 |       7 |      7 |
+| Nikita         | Nesterenko     | C        | 20 |     4 |       2 |      6 |
+| Linus          | Karlsson       | C        | 23 |     3 |       3 |      6 |
+| Jonathan       | Lekkerimäki    | R        | 24 |     3 |       3 |      6 |
+| Jani           | Nyman          | R        | 12 |     3 |       3 |      6 |
+| Oliver         | Wahlstrom      | R        | 43 |     3 |       3 |      6 |
+| Ethan          | Del Mastro     | D        | 24 |     2 |       4 |      6 |
+| Zemgus         | Girgensons     | C        | 82 |     2 |       4 |      6 |
+| David          | Gustafsson     | C        | 36 |     2 |       4 |      6 |
+| Jansen         | Harkins        | C        | 62 |     2 |       4 |      6 |
+| Matthew        | Highmore       | C        | 41 |     2 |       4 |      6 |
+| Jon            | Merrill        | D        | 70 |     2 |       4 |      6 |
+| Anthony        | Richard        | C        | 15 |     2 |       4 |      6 |
+| Landon         | Slaggert       | L        | 33 |     2 |       4 |      6 |
+| Nils           | Aman           | C        | 19 |     1 |       5 |      6 |
+| Nick           | DeSimone       | D        | 20 |     1 |       5 |      6 |
+| Phillip        | Di Giuseppe    | L        | 20 |     1 |       5 |      6 |
+| Scott          | Morrow         | D        | 14 |     1 |       5 |      6 |
+| Derek          | Ryan           | C        | 36 |     1 |       5 |      6 |
+| Brendan        | Smith          | D        | 32 |     1 |       5 |      6 |
+| Arber          | Xhekaj         | D        | 70 |     1 |       5 |      6 |
+| Dennis         | Gilbert        | D        | 29 |     0 |       6 |      6 |
+| Jack           | Johnson        | D        | 41 |     0 |       6 |      6 |
+| Artyom         | Levshunov      | D        | 18 |     0 |       6 |      6 |
+| Tyson          | Kozak          | C        | 21 |     3 |       2 |      5 |
+| Vinni          | Lettieri       | C        | 26 |     3 |       2 |      5 |
+| Fraser         | Minten         | C        | 21 |     3 |       2 |      5 |
+| Rodrigo        | Abols          | C        | 22 |     2 |       3 |      5 |
+| Erik           | Johnson        | D        | 36 |     2 |       3 |      5 |
+| Curtis         | Lazar          | C        | 48 |     2 |       3 |      5 |
+| Nick           | Leddy          | D        | 31 |     2 |       3 |      5 |
+| Philippe       | Myers          | D        | 36 |     2 |       3 |      5 |
+| Liam           | Ohgren         | L        | 24 |     2 |       3 |      5 |
+| Ryan           | Shea           | D        | 39 |     2 |       3 |      5 |
+| Juuso          | Välimäki       | D        | 43 |     2 |       3 |      5 |
+| Isaiah         | George         | D        | 33 |     1 |       4 |      5 |
+| Jordan         | Harris         | D        | 33 |     1 |       4 |      5 |
+| Oliver         | Kylington      | D        | 19 |     1 |       4 |      5 |
+| Devin          | Shore          | C        | 55 |     1 |       4 |      5 |
+| Adam           | Wilsby         | D        | 23 |     1 |       4 |      5 |
+| Nils           | Lundkvist      | D        | 39 |     0 |       5 |      5 |
+| Olle           | Lycksell       | R        | 19 |     0 |       5 |      5 |
+| Sam            | Rinzel         | D        |  9 |     0 |       5 |      5 |
+| Jonah          | Gadjovich      | L        | 42 |     4 |       0 |      4 |
+| Louis          | Crevier        | D        | 32 |     3 |       1 |      4 |
+| Arthur         | Kaliyev        | R        | 14 |     3 |       1 |      4 |
+| Kieffer        | Bellows        | L        | 19 |     2 |       2 |      4 |
+| Hudson         | Fasching       | R        | 43 |     2 |       2 |      4 |
+| Logan          | Mailloux       | D        |  7 |     2 |       2 |      4 |
+| Simon          | Nemec          | D        | 27 |     2 |       2 |      4 |
+| Lucas          | Carlsson       | D        | 13 |     1 |       3 |      4 |
+| Ryan           | Graves         | D        | 61 |     1 |       3 |      4 |
+| Ross           | Johnston       | L        | 43 |     1 |       3 |      4 |
+| John           | Klingberg      | D        | 11 |     1 |       3 |      4 |
+| Nikolas        | Matinpalo      | D        | 41 |     1 |       3 |      4 |
+| Ivan           | Miroshnichenko | L        | 18 |     1 |       3 |      4 |
+| Zack           | Ostapchuk      | C        | 56 |     1 |       3 |      4 |
+| Jimmy          | Snuggerud      | R        |  7 |     1 |       3 |      4 |
+| Erik           | Gudbranson     | D        | 16 |     0 |       4 |      4 |
+| Juha           | Jaaska         | L        | 18 |     0 |       4 |      4 |
+| Rory           | Kerins         | C        |  5 |     0 |       4 |      4 |
+| Oliver         | Moore          | C        |  9 |     0 |       4 |      4 |
+| Austin         | Watson         | L        | 13 |     3 |       0 |      3 |
+| Nikita         | Chibrikov      | R        |  4 |     2 |       1 |      3 |
+| Nicolas        | Deslauriers    | L        | 31 |     2 |       1 |      3 |
+| Walker         | Duehr          | R        | 24 |     2 |       1 |      3 |
+| Cam            | Lund           | C        | 11 |     2 |       1 |      3 |
+| Zack           | MacEwen        | R        | 21 |     2 |       1 |      3 |
+| Marc           | McLaughlin     | C        | 14 |     2 |       1 |      3 |
+| Valtteri       | Puustinen      | R        | 13 |     2 |       1 |      3 |
+| Kailer         | Yamamoto       | R        | 12 |     2 |       1 |      3 |
+| Tyson          | Barrie         | D        | 13 |     1 |       2 |      3 |
+| Andreas        | Englund        | D        | 35 |     1 |       2 |      3 |
+| David          | Jiricek        | D        | 12 |     1 |       2 |      3 |
+| Maveric        | Lamoureux      | D        | 15 |     1 |       2 |      3 |
+| Andre          | Lee            | L        | 19 |     1 |       2 |      3 |
+| Fabian         | Lysell         | R        | 12 |     1 |       2 |      3 |
+| Rutger         | McGroarty      | R        |  8 |     1 |       2 |      3 |
+| Alex           | Nedeljkovic    | G        | 38 |     1 |       2 |      3 |
+| Matt           | Nieto          | L        | 32 |     1 |       2 |      3 |
+| Elias          | Pettersson     | D        | 28 |     1 |       2 |      3 |
+| Owen           | Pickering      | D        | 25 |     1 |       2 |      3 |
+| Ilya           | Sorokin        | G        | 61 |     1 |       2 |      3 |
+| Mitchell       | Stephens       | C        | 28 |     1 |       2 |      3 |
+| Akil           | Thomas         | C        | 25 |     1 |       2 |      3 |
+| Marc-Edouard   | Vlasic         | D        | 27 |     1 |       2 |      3 |
+| Kyle           | Burroughs      | D        | 33 |     0 |       3 |      3 |
+| Vincent        | Desharnais     | D        | 51 |     0 |       3 |      3 |
+| Dryden         | Hunt           | L        |  5 |     0 |       3 |      3 |
+| Pierre-Olivier | Joseph         | D        | 47 |     0 |       3 |      3 |
+| Matthew        | Kessel         | D        | 29 |     0 |       3 |      3 |
+| Pyotr          | Kochetkov      | G        | 47 |     0 |       3 |      3 |
+| Spencer        | Stastney       | D        | 23 |     0 |       3 |      3 |
+| Dustin         | Wolf           | G        | 53 |     0 |       3 |      3 |
+| Joshua         | Roy            | R        | 12 |     2 |       0 |      2 |
+| Nicolas        | Aube-Kubel     | R        | 22 |     1 |       1 |      2 |
+| Ivan           | Demidov        | R        |  2 |     1 |       1 |      2 |
+| Filip          | Gustavsson     | G        | 58 |     1 |       1 |      2 |
+| John           | Hayden         | C        | 20 |     1 |       1 |      2 |
+| Max            | Jones          | L        | 26 |     1 |       1 |      2 |
+| Kevin          | Korchinski     | D        | 16 |     1 |       1 |      2 |
+| Cole           | Reinhardt      | L        | 17 |     1 |       1 |      2 |
+| Justin         | Robidas        | C        |  2 |     1 |       1 |      2 |
+| Michael        | Sgarbossa      | C        |  3 |     1 |       1 |      2 |
+| Ty             | Smith          | D        |  8 |     1 |       1 |      2 |
+| Alex           | Steeves        | C        |  7 |     1 |       1 |      2 |
+| Robert         | Bortuzzo       | D        | 17 |     0 |       2 |      2 |
+| Luca           | Cagnoni        | D        |  6 |     0 |       2 |      2 |
+| Joey           | Daccord        | G        | 57 |     0 |       2 |      2 |
+| Ben            | Hutton         | D        | 11 |     0 |       2 |      2 |
+| Grant          | Hutton         | D        | 13 |     0 |       2 |      2 |
+| Connor         | Ingram         | G        | 22 |     0 |       2 |      2 |
+| Tyler          | Johnson        | C        |  9 |     0 |       2 |      2 |
+| Oliver         | Kapanen        | C        | 18 |     0 |       2 |      2 |
+| Spencer        | Knight         | G        | 38 |     0 |       2 |      2 |
+| John           | Ludvig         | D        |  8 |     0 |       2 |      2 |
+| Matt           | Martin         | L        | 32 |     0 |       2 |      2 |
+| Dylan          | McIlrath       | D        | 17 |     0 |       2 |      2 |
+| Keaton         | Middleton      | D        | 41 |     0 |       2 |      2 |
+| Liam           | O'Brien        | C        | 28 |     0 |       2 |      2 |
+| Brennan        | Othmann        | L        | 22 |     0 |       2 |      2 |
+| Noah           | Philp          | C        | 15 |     0 |       2 |      2 |
+| Ryan           | Reaves         | R        | 35 |     0 |       2 |      2 |
+| Mike           | Reilly         | D        | 18 |     0 |       2 |      2 |
+| Linus          | Ullmark        | G        | 44 |     0 |       2 |      2 |
+| Andrei         | Vasilevskiy    | G        | 63 |     0 |       2 |      2 |
+| Wyatt          | Aamodt         | D        |  2 |     1 |       0 |      1 |
+| Andreas        | Athanasiou     | C        |  8 |     1 |       0 |      1 |
+| Arshdeep       | Bains          | L        | 13 |     1 |       0 |      1 |
+| Clark          | Bishop         | C        |  6 |     1 |       0 |      1 |
+| Matěj          | Blümel         | R        |  7 |     1 |       0 |      1 |
+| Skyler         | Brind'Amour    | C        |  2 |     1 |       0 |      1 |
+| Callahan       | Burke          | C        |  7 |     1 |       0 |      1 |
+| Michael        | Callahan       | D        | 17 |     1 |       0 |      1 |
+| Ethan          | Cardwell       | R        |  6 |     1 |       0 |      1 |
+| Declan         | Carlile        | D        |  3 |     1 |       0 |      1 |
+| Lucas          | Condotta       | L        |  7 |     1 |       0 |      1 |
+| Dylan          | Duke           | L        |  2 |     1 |       0 |      1 |
+| John           | Farinacci      | C        |  1 |     1 |       0 |      1 |
+| Parker         | Ford           | C        |  3 |     1 |       0 |      1 |
+| Patrick        | Giles          | R        | 17 |     1 |       0 |      1 |
+| Bokondji       | Imama          | L        | 16 |     1 |       0 |      1 |
+| Joona          | Koppanen       | L        | 11 |     1 |       0 |      1 |
+| Tanner         | Laczynski      | C        |  8 |     1 |       0 |      1 |
+| Ryan           | Leonard        | R        |  9 |     1 |       0 |      1 |
+| Sam            | Morton         | C        |  1 |     1 |       0 |      1 |
+| Zayne          | Parekh         | D        |  1 |     1 |       0 |      1 |
+| Isaak          | Phillips       | D        |  3 |     1 |       0 |      1 |
+| Calum          | Ritchie        | C        |  7 |     1 |       0 |      1 |
+| Justin         | Sourdif        | C        |  1 |     1 |       0 |      1 |
+| Chris          | Wagner         | R        | 28 |     1 |       0 |      1 |
+| Taylor         | Ward           | R        |  1 |     1 |       0 |      1 |
+| Frederik       | Andersen       | G        | 22 |     0 |       1 |      1 |
+| Joey           | Anderson       | R        | 18 |     0 |       1 |      1 |
+| Jaret          | Anderson-Dolan | C        |  7 |     0 |       1 |      1 |
+| Yaroslav       | Askarov        | G        | 13 |     0 |       1 |      1 |
+| Owen           | Beck           | C        | 12 |     0 |       1 |      1 |
+| Emil           | Bemstrom       | C        | 14 |     0 |       1 |      1 |
+| Mackenzie      | Blackwood      | G        | 56 |     0 |       1 |      1 |
+| Sergei         | Bobrovsky      | G        | 54 |     0 |       1 |      1 |
+| Joshua         | Brown          | D        | 10 |     0 |       1 |      1 |
+| Patrick        | Brown          | C        | 15 |     0 |       1 |      1 |
+| Drake          | Caggiula       | L        |  7 |     0 |       1 |      1 |
+| Angus          | Crookshank     | C        |  8 |     0 |       1 |      1 |
+| Casey          | DeSmith        | G        | 27 |     0 |       1 |      1 |
+| Cale           | Fleury         | D        | 14 |     0 |       1 |      1 |
+| Nolan          | Foote          | L        |  7 |     0 |       1 |      1 |
+| Brendan        | Gaunce         | C        | 12 |     0 |       1 |      1 |
+| Alexandar      | Georgiev       | G        | 49 |     0 |       1 |      1 |
+| John           | Gibson         | G        | 29 |     0 |       1 |      1 |
+| Helge          | Grans          | D        |  6 |     0 |       1 |      1 |
+| Kevin          | Gravel         | D        |  6 |     0 |       1 |      1 |
+| Danil          | Gushchin       | L        | 12 |     0 |       1 |      1 |
+| Mike           | Hardman        | L        |  2 |     0 |       1 |      1 |
+| Ville          | Heinola        | D        | 18 |     0 |       1 |      1 |
+| Connor         | Hellebuyck     | G        | 63 |     0 |       1 |      1 |
+| Joel           | Hofer          | G        | 31 |     0 |       1 |      1 |
+| Justin         | Hryckowian     | C        |  5 |     0 |       1 |      1 |
+| Arttu          | Hyry           | R        |  5 |     0 |       1 |      1 |
+| Tristan        | Jarry          | G        | 36 |     0 |       1 |      1 |
+| Matt           | Kiersted       | D        |  2 |     0 |       1 |      1 |
+| Darcy          | Kuemper        | G        | 50 |     0 |       1 |      1 |
+| Joseph         | LaBate         | C        |  6 |     0 |       1 |      1 |
+| William        | Lagesson       | D        |  7 |     0 |       1 |      1 |
+| Brad           | Lambert        | C        |  5 |     0 |       1 |      1 |
+| Kevin          | Lankinen       | G        | 51 |     0 |       1 |      1 |
+| Jeremy         | Lauzon         | D        | 28 |     0 |       1 |      1 |
+| Ukko-Pekka     | Luukkonen      | G        | 55 |     0 |       1 |      1 |
+| Jeff           | Malott         | L        | 12 |     0 |       1 |      1 |
+| Georgii        | Merkulov       | C        |  6 |     0 |       1 |      1 |
+| Dakota         | Mermis         | D        |  4 |     0 |       1 |      1 |
+| Elvis          | Merzlikins     | G        | 53 |     0 |       1 |      1 |
+| Ian            | Mitchell       | D        | 15 |     0 |       1 |      1 |
+| Samuel         | Montembeault   | G        | 62 |     0 |       1 |      1 |
+| Ian            | Moore          | D        |  3 |     0 |       1 |      1 |
+| Bradly         | Nadeau         | L        |  2 |     0 |       1 |      1 |
+| Jake           | Oettinger      | G        | 58 |     0 |       1 |      1 |
+| Ville          | Ottavainen     | D        |  1 |     0 |       1 |      1 |
+| Calvin         | Pickard        | G        | 36 |     0 |       1 |      1 |
+| Andrew         | Poturalski     | C        |  3 |     0 |       1 |      1 |
+| Samuel         | Poulin         | R        |  7 |     0 |       1 |      1 |
+| Jonathan       | Quick          | G        | 24 |     0 |       1 |      1 |
+| Isak           | Rosen          | R        |  8 |     0 |       1 |      1 |
+| Chad           | Ruhwedel       | D        |  5 |     0 |       1 |      1 |
+| Ilya           | Samsonov       | G        | 29 |     0 |       1 |      1 |
+| Juuse          | Saros          | G        | 58 |     0 |       1 |      1 |
+| Matt           | Savoie         | C        |  4 |     0 |       1 |      1 |
+| Dominik        | Shine          | R        |  9 |     0 |       1 |      1 |
+| Ilya           | Solovyov       | D        |  5 |     0 |       1 |      1 |
+| Jack           | St. Ivany      | D        | 19 |     0 |       1 |      1 |
+| Anthony        | Stolarz        | G        | 34 |     0 |       1 |      1 |
+| Daniil         | Tarasov        | G        | 20 |     0 |       1 |      1 |
+| Logan          | Thompson       | G        | 43 |     0 |       1 |      1 |
+| T.J.           | Tynan          | C        |  9 |     0 |       1 |      1 |
+| Vitek          | Vanecek        | G        | 25 |     0 |       1 |      1 |
+| Karel          | Vejmelka       | G        | 58 |     0 |       1 |      1 |
+| Dan            | Vladar         | G        | 30 |     0 |       1 |      1 |
+| Ozzy           | Wiesblatt      | C        |  5 |     0 |       1 |      1 |
+| Ryan           | Winterton      | C        | 12 |     0 |       1 |      1 |
+| Matthew        | Wood           | R        |  6 |     0 |       1 |      1 |
+| Jack           | Ahcan          | D        |  2 |     0 |       0 |      0 |
+| Alexander      | Alexeyev       | D        |  8 |     0 |       0 |      0 |
+| Jake           | Allen          | G        | 31 |     0 |       0 |      0 |
+| Justus         | Annunen        | G        | 34 |     0 |       0 |      0 |
+| Rasmus         | Asplund        | C        |  6 |     0 |       0 |      0 |
+| Alex           | Barré-Boulet   | C        |  2 |     0 |       0 |      0 |
+| Matt           | Benning        | D        |  7 |     0 |       0 |      0 |
+| Jordan         | Binnington     | G        | 56 |     0 |       0 |      0 |
+| Tobias         | Bjornfot       | D        | 14 |     0 |       0 |      0 |
+| Joel           | Blomqvist      | G        | 15 |     0 |       0 |      0 |
+| Samuel         | Bolduc         | D        |  1 |     0 |       0 |      0 |
+| Thomas         | Bordeleau      | C        |  1 |     0 |       0 |      0 |
+| Shane          | Bowers         | C        |  4 |     0 |       0 |      0 |
+| Travis         | Boyd           | C        |  3 |     0 |       0 |      0 |
+| Chase          | Bradley        | L        |  2 |     0 |       0 |      0 |
+| Guillaume      | Brisebois      | D        |  3 |     0 |       0 |      0 |
+| Brendan        | Brisson        | C        |  9 |     0 |       0 |      0 |
+| Frederic       | Brunet         | D        |  1 |     0 |       0 |      0 |
+| Hunter         | Brzustewicz    | D        |  1 |     0 |       0 |      0 |
+| Kyle           | Capobianco     | D        |  1 |     0 |       0 |      0 |
+| Nathan         | Clurman        | D        |  1 |     0 |       0 |      0 |
+| Dylan          | Coghlan        | D        |  6 |     0 |       0 |      0 |
+| Drew           | Commesso       | G        |  2 |     0 |       0 |      0 |
+| Eric           | Comrie         | G        | 20 |     0 |       0 |      0 |
+| Pheonix        | Copley         | G        |  1 |     0 |       0 |      0 |
+| Sebastian      | Cossa          | G        |  1 |     0 |       0 |      0 |
+| Cameron        | Crotty         | D        |  1 |     0 |       0 |      0 |
+| Max            | Crozier        | D        |  5 |     0 |       0 |      0 |
+| Nico           | Daws           | G        |  6 |     0 |       0 |      0 |
+| Thatcher       | Demko          | G        | 23 |     0 |       0 |      0 |
+| Grigori        | Denisenko      | L        |  1 |     0 |       0 |      0 |
+| Travis         | Dermott        | D        | 19 |     0 |       0 |      0 |
+| Cam            | Dineen         | D        |  4 |     0 |       0 |      0 |
+| Jakub          | Dobes          | G        | 16 |     0 |       0 |      0 |
+| Louis          | Domingue       | G        |  1 |     0 |       0 |      0 |
+| Karsen         | Dorwart        | L        |  5 |     0 |       0 |      0 |
+| Lukas          | Dostal         | G        | 54 |     0 |       0 |      0 |
+| Josh           | Dunne          | C        |  2 |     0 |       0 |      0 |
+| Riley          | Duran          | C        |  2 |     0 |       0 |      0 |
+| Dalibor        | Dvorsky        | R        |  2 |     0 |       0 |      0 |
+| Samuel         | Ersson         | G        | 47 |     0 |       0 |      0 |
+| Ivan           | Fedotov        | G        | 26 |     0 |       0 |      0 |
+| Tye            | Felhaber       | L        |  5 |     0 |       0 |      0 |
+| Domenick       | Fensore        | D        |  2 |     0 |       0 |      0 |
+| Jack           | Finley         | C        |  1 |     0 |       0 |      0 |
+| Marc-Andre     | Fleury         | G        | 26 |     0 |       0 |      0 |
+| Anton          | Forsberg       | G        | 30 |     0 |       0 |      0 |
+| Liam           | Foudy          | C        |  2 |     0 |       0 |      0 |
+| Mark           | Friedman       | D        |  5 |     0 |       0 |      0 |
+| Jacob          | Gaucher        | C        |  4 |     0 |       0 |      0 |
+| Julien         | Gauthier       | R        |  1 |     0 |       0 |      0 |
+| Adam           | Ginning        | D        |  1 |     0 |       0 |      0 |
+| Jet            | Greaves        | G        | 11 |     0 |       0 |      0 |
+| Nikita         | Grebenkin      | R        |  7 |     0 |       0 |      0 |
+| Ryan           | Greene         | C        |  2 |     0 |       0 |      0 |
+| Philipp        | Grubauer       | G        | 26 |     0 |       0 |      0 |
+| Robert         | Hagg           | D        |  2 |     0 |       0 |      0 |
+| Jani           | Hakanpää       | D        |  2 |     0 |       0 |      0 |
+| Brian          | Halonen        | L        |  2 |     0 |       0 |      0 |
+| Brandon        | Halverson      | G        |  1 |     0 |       0 |      0 |
+| Rafael         | Harvey-Pinard  | L        |  1 |     0 |       0 |      0 |
+| Dennis         | Hildeby        | G        |  6 |     0 |       0 |      0 |
+| Adin           | Hill           | G        | 50 |     0 |       0 |      0 |
+| Hayden         | Hodgson        | R        |  2 |     0 |       0 |      0 |
+| Marcus         | Hogberg        | G        | 15 |     0 |       0 |      0 |
+| Samuel         | Honzek         | L        |  5 |     0 |       0 |      0 |
+| Daemon         | Hunt           | D        |  1 |     0 |       0 |      0 |
+| Ville          | Husso          | G        | 13 |     0 |       0 |      0 |
+| Quinn          | Hutson         | R        |  2 |     0 |       0 |      0 |
+| Jere           | Innala         | L        | 17 |     0 |       0 |      0 |
+| Jan            | Jenik          | C        |  2 |     0 |       0 |      0 |
+| Jonas          | Johansson      | G        | 19 |     0 |       0 |      0 |
+| Reese          | Johnson        | C        |  3 |     0 |       0 |      0 |
+| Ryan           | Johnson        | D        |  3 |     0 |       0 |      0 |
+| Ben            | Jones          | C        | 26 |     0 |       0 |      0 |
+| Caleb          | Jones          | D        |  6 |     0 |       0 |      0 |
+| Noah           | Juulsen        | D        | 35 |     0 |       0 |      0 |
+| Kaapo          | Kahkonen       | G        |  1 |     0 |       0 |      0 |
+| Devin          | Kaplan         | R        |  1 |     0 |       0 |      0 |
+| Joakim         | Kemell         | R        |  2 |     0 |       0 |      0 |
+| Nikke          | Kokko          | G        |  1 |     0 |       0 |      0 |
+| Aleksei        | Kolosov        | G        | 17 |     0 |       0 |      0 |
+| Joonas         | Korpisalo      | G        | 27 |     0 |       0 |      0 |
+| Kirill         | Kudryavtsev    | D        |  2 |     0 |       0 |      0 |
+| Raphael        | Lavoie         | C        |  9 |     0 |       0 |      0 |
+| Nathan         | Légaré         | R        |  3 |     0 |       0 |      0 |
+| Tristan        | Lennox         | G        |  1 |     0 |       0 |      0 |
+| Devon          | Levi           | G        |  9 |     0 |       0 |      0 |
+| Charlie        | Lindgren       | G        | 39 |     0 |       0 |      0 |
+| Jake           | Lucchini       | C        |  3 |     0 |       0 |      0 |
+| Jett           | Luchanko       | C        |  4 |     0 |       0 |      0 |
+| Tristan        | Luneau         | D        |  6 |     0 |       0 |      0 |
+| Alex           | Lyon           | G        | 30 |     0 |       0 |      0 |
+| Kurtis         | MacDermid      | L        | 23 |     0 |       0 |      0 |
+| Connor         | Mackey         | D        |  2 |     0 |       0 |      0 |
+| James          | Malatesta      | L        |  2 |     0 |       0 |      0 |
+| Jacob          | Markstrom      | G        | 49 |     0 |       0 |      0 |
+| Spencer        | Martin         | G        |  9 |     0 |       0 |      0 |
+| Carter         | Mazur          | L        |  1 |     0 |       0 |      0 |
+| Jaycob         | Megna          | D        |  8 |     0 |       0 |      0 |
+| Jacob          | Melanson       | R        |  1 |     0 |       0 |      0 |
+| Leevi          | Meriläinen     | G        | 12 |     0 |       0 |      0 |
+| Ben            | Meyers         | C        |  8 |     0 |       0 |      0 |
+| Sonny          | Milano         | L        |  3 |     0 |       0 |      0 |
+| Michael        | Milne          | L        |  1 |     0 |       0 |      0 |
+| Trent          | Miner          | G        |  2 |     0 |       0 |      0 |
+| Daniil         | Misyul         | D        |  1 |     0 |       0 |      0 |
+| Mason          | Morelli        | L        |  1 |     0 |       0 |      0 |
+| Petr           | Mrazek         | G        | 38 |     0 |       0 |      0 |
+| Ty             | Mueller        | C        |  2 |     0 |       0 |      0 |
+| Brett          | Murray         | L        |  3 |     0 |       0 |      0 |
+| Matt           | Murray         | G        |  2 |     0 |       0 |      0 |
+| Alex           | Nylander       | L        |  5 |     0 |       0 |      0 |
+| Oskar          | Olausson       | R        |  2 |     0 |       0 |      0 |
+| Noah           | Ostlund        | C        |  8 |     0 |       0 |      0 |
+| Victor         | Ostman         | G        |  1 |     0 |       0 |      0 |
+| Yaniv          | Perets         | G        |  1 |     0 |       0 |      0 |
+| Gabe           | Perreault      | R        |  5 |     0 |       0 |      0 |
+| Alexander      | Petrovic       | D        |  5 |     0 |       0 |      0 |
+| Michael        | Pezzetta       | L        | 25 |     0 |       0 |      0 |
+| Jason          | Polin          | R        |  2 |     0 |       0 |      0 |
+| Vasily         | Ponomarev      | C        |  7 |     0 |       0 |      0 |
+| Erik           | Portillo       | G        |  1 |     0 |       0 |      0 |
+| Cayden         | Primeau        | G        | 11 |     0 |       0 |      0 |
+| Nikita         | Prishchepov    | C        | 10 |     0 |       0 |      0 |
+| Jacob          | Quillan        | C        |  1 |     0 |       0 |      0 |
+| James          | Reimer         | G        | 24 |     0 |       0 |      0 |
+| David          | Rittich        | G        | 34 |     0 |       0 |      0 |
+| Matthew        | Robertson      | D        |  2 |     0 |       0 |      0 |
+| Olivier        | Rodrigue       | G        |  2 |     0 |       0 |      0 |
+| Georgii        | Romanov        | G        |  8 |     0 |       0 |      0 |
+| Jonas          | Rondbjerg      | R        | 13 |     0 |       0 |      0 |
+| Scott          | Sabourin       | R        |  1 |     0 |       0 |      0 |
+| Steven         | Santini        | D        |  1 |     0 |       0 |      0 |
+| Akira          | Schmid         | G        |  5 |     0 |       0 |      0 |
+| Corey          | Schueneman     | D        |  4 |     0 |       0 |      0 |
+| Jimmy          | Schuldt        | D        |  8 |     0 |       0 |      0 |
+| Donovan        | Sebrango       | D        |  2 |     0 |       0 |      0 |
+| Conor          | Sheary         | L        |  5 |     0 |       0 |      0 |
+| Hunter         | Shepard        | G        |  1 |     0 |       0 |      0 |
+| Igor           | Shesterkin     | G        | 61 |     0 |       0 |      0 |
+| Owen           | Sillinger      | C        |  1 |     0 |       0 |      0 |
+| Arturs         | Silovs         | G        | 10 |     0 |       0 |      0 |
+| Jakub          | Skarek         | G        |  2 |     0 |       0 |      0 |
+| Stuart         | Skinner        | G        | 51 |     0 |       0 |      0 |
+| Givani         | Smith          | R        | 13 |     0 |       0 |      0 |
+| Arvid          | Soderblom      | G        | 36 |     0 |       0 |      0 |
+| Mads           | Sogaard        | G        |  2 |     0 |       0 |      0 |
+| Jaxson         | Stauber        | G        |  6 |     0 |       0 |      0 |
+| Clay           | Stevenson      | G        |  1 |     0 |       0 |      0 |
+| Ales           | Stezka         | G        |  1 |     0 |       0 |      0 |
+| Matthew        | Stienburg      | C        |  8 |     0 |       0 |      0 |
+| Riley          | Stillman       | D        |  5 |     0 |       0 |      0 |
+| Aydar          | Suniev         | L        |  1 |     0 |       0 |      0 |
+| Ryan           | Suzuki         | C        |  2 |     0 |       0 |      0 |
+| Jeremy         | Swayman        | G        | 58 |     0 |       0 |      0 |
+| Cam            | Talbot         | G        | 47 |     0 |       0 |      0 |
+| Dustin         | Tokarski       | G        |  6 |     0 |       0 |      0 |
+| Nikita         | Tolopilo       | G        |  2 |     0 |       0 |      0 |
+| Dominic        | Toninato       | C        |  5 |     0 |       0 |      0 |
+| Riley          | Tufte          | L        |  6 |     0 |       0 |      0 |
+| Ryan           | Ufko           | D        |  1 |     0 |       0 |      0 |
+| Semyon         | Varlamov       | G        | 10 |     0 |       0 |      0 |
+| Jeffrey        | Viel           | L        |  5 |     0 |       0 |      0 |
+| Matt           | Villalta       | G        |  1 |     0 |       0 |      0 |
+| Jesper         | Wallstedt      | G        |  2 |     0 |       0 |      0 |
+| Tim            | Washe          | C        |  2 |     0 |       0 |      0 |
+| Scott          | Wedgewood      | G        | 24 |     0 |       0 |      0 |
+| Colin          | White          | C        |  3 |     0 |       0 |      0 |
+| Jack           | Williams       | C        |  1 |     0 |       0 |      0 |
+| Joseph         | Woll           | G        | 42 |     0 |       0 |      0 |
++----------------+----------------+----------+----+-------+---------+--------+
+(1023 rows)
+
+==============================================================================
+Q4. Which five players scored the most goals during the 2024-25
+    regular season?
+Ranked against the computed goal totals, so players tied for fifth
+are all listed (LIMIT 5 would drop some of them arbitrarily).
+==============================================================================
++-----------+------------+-----------+-------+
+| goal_rank | first_name | last_name | goals |
++-----------+------------+-----------+-------+
+|         1 | Leon       | Draisaitl |    52 |
+|         2 | William    | Nylander  |    45 |
+|         3 | Alex       | Ovechkin  |    44 |
+|         3 | Tage       | Thompson  |    44 |
+|         5 | David      | Pastrnak  |    43 |
++-----------+------------+-----------+-------+
+(5 rows)
+
+==============================================================================
+Q5. What is the average number of goals scored per game by each NHL
+    team during the 2024-25 season?
+Every team is listed; a team with no games that season (Arizona, which
+became Utah) shows 0 games and no average (outer join). Goals are the
+final score, which counts a shootout winner's credited goal.
+==============================================================================
++-----------------------+-------+-----------+----------------+
+| team                  | games | goals_for | goals_per_game |
++-----------------------+-------+-----------+----------------+
+| Tampa Bay Lightning   |    82 |       294 |           3.59 |
+| Washington Capitals   |    82 |       288 |           3.51 |
+| Colorado Avalanche    |    82 |       277 |           3.38 |
+| Dallas Stars          |    82 |       277 |           3.38 |
+| Winnipeg Jets         |    82 |       277 |           3.38 |
+| Vegas Golden Knights  |    82 |       275 |           3.35 |
+| Columbus Blue Jackets |    82 |       273 |           3.33 |
+| Buffalo Sabres        |    82 |       269 |           3.28 |
+| Toronto Maple Leafs   |    82 |       268 |           3.27 |
+| Carolina Hurricanes   |    82 |       266 |           3.24 |
+| Edmonton Oilers       |    82 |       259 |           3.16 |
+| New York Rangers      |    82 |       256 |           3.12 |
+| St. Louis Blues       |    82 |       254 |           3.10 |
+| Florida Panthers      |    82 |       252 |           3.07 |
+| Los Angeles Kings     |    82 |       250 |           3.05 |
+| Seattle Kraken        |    82 |       247 |           3.01 |
+| Montréal Canadiens    |    82 |       245 |           2.99 |
+| Ottawa Senators       |    82 |       243 |           2.96 |
+| Pittsburgh Penguins   |    82 |       243 |           2.96 |
+| New Jersey Devils     |    82 |       242 |           2.95 |
+| Utah Hockey Club      |    82 |       241 |           2.94 |
+| Detroit Red Wings     |    82 |       238 |           2.90 |
+| Philadelphia Flyers   |    82 |       238 |           2.90 |
+| Vancouver Canucks     |    82 |       236 |           2.88 |
+| Minnesota Wild        |    82 |       228 |           2.78 |
+| Chicago Blackhawks    |    82 |       226 |           2.76 |
+| Calgary Flames        |    82 |       225 |           2.74 |
+| New York Islanders    |    82 |       224 |           2.73 |
+| Boston Bruins         |    82 |       222 |           2.71 |
+| Anaheim Ducks         |    82 |       221 |           2.70 |
+| Nashville Predators   |    82 |       214 |           2.61 |
+| San Jose Sharks       |    82 |       210 |           2.56 |
+| Arizona Coyotes       |     0 |         0 |           NULL |
++-----------------------+-------+-----------+----------------+
+(33 rows)
+
+==============================================================================
+Q6. Which goaltenders had the highest save percentages during the
+    2024-25 regular season, considering only goalies who faced at least
+    500 shots?
+==============================================================================
++------------+--------------+----+---------------+-------+---------------+----------+
+| first_name | last_name    | gp | shots_against | saves | goals_against | save_pct |
++------------+--------------+----+---------------+-------+---------------+----------+
+| Anthony    | Stolarz      | 34 |           955 |   884 |            71 |    0.926 |
+| Connor     | Hellebuyck   | 63 |          1664 |  1539 |           125 |    0.925 |
+| Darcy      | Kuemper      | 50 |          1267 |  1168 |            99 |    0.922 |
+| Andrei     | Vasilevskiy  | 63 |          1716 |  1581 |           135 |    0.921 |
+| Casey      | DeSmith      | 27 |           761 |   696 |            65 |    0.915 |
+| Filip      | Gustavsson   | 58 |          1693 |  1547 |           146 |    0.914 |
+| Eric       | Comrie       | 20 |           547 |   500 |            47 |    0.914 |
+| John       | Gibson       | 29 |           811 |   740 |            71 |    0.913 |
+| Mackenzie  | Blackwood    | 56 |          1549 |  1413 |           136 |    0.912 |
+| Dustin     | Wolf         | 53 |          1549 |  1409 |           140 |    0.910 |
+| Linus      | Ullmark      | 44 |          1229 |  1118 |           111 |    0.910 |
+| Logan      | Thompson     | 43 |          1172 |  1067 |           105 |    0.910 |
+| Jake       | Oettinger    | 58 |          1611 |  1464 |           147 |    0.909 |
+| Joseph     | Woll         | 42 |          1216 |  1105 |           111 |    0.909 |
+| Jake       | Allen        | 31 |           819 |   744 |            75 |    0.908 |
+| Scott      | Wedgewood    | 24 |           578 |   525 |            53 |    0.908 |
+| Ilya       | Sorokin      | 61 |          1695 |  1538 |           157 |    0.907 |
+| Joey       | Daccord      | 57 |          1599 |  1449 |           150 |    0.906 |
+| Sergei     | Bobrovsky    | 54 |          1377 |  1247 |           130 |    0.906 |
+| Adin       | Hill         | 50 |          1293 |  1172 |           121 |    0.906 |
+| Igor       | Shesterkin   | 61 |          1751 |  1584 |           167 |    0.905 |
+| Karel      | Vejmelka     | 58 |          1509 |  1364 |           145 |    0.904 |
+| Joel       | Hofer        | 31 |           767 |   693 |            74 |    0.904 |
+| Lukas      | Dostal       | 54 |          1625 |  1467 |           158 |    0.903 |
+| Samuel     | Montembeault | 62 |          1678 |  1513 |           165 |    0.902 |
+| Kevin      | Lankinen     | 51 |          1345 |  1213 |           132 |    0.902 |
+| Spencer    | Knight       | 38 |          1011 |   912 |            99 |    0.902 |
+| Jordan     | Binnington   | 56 |          1457 |  1312 |           145 |    0.901 |
+| Cam        | Talbot       | 47 |          1295 |  1167 |           128 |    0.901 |
+| Anton      | Forsberg     | 30 |           768 |   692 |            76 |    0.901 |
+| Jacob      | Markstrom    | 49 |          1214 |  1093 |           121 |    0.900 |
+| Calvin     | Pickard      | 36 |           849 |   764 |            85 |    0.900 |
+| Marc-Andre | Fleury       | 26 |           670 |   602 |            68 |    0.899 |
+| Frederik   | Andersen     | 22 |           546 |   491 |            55 |    0.899 |
+| Pyotr      | Kochetkov    | 47 |          1172 |  1052 |           120 |    0.898 |
+| Arvid      | Soderblom    | 36 |          1087 |   976 |           111 |    0.898 |
+| Dan        | Vladar       | 30 |           810 |   727 |            83 |    0.898 |
+| Alex       | Lyon         | 30 |           705 |   632 |            73 |    0.897 |
+| James      | Reimer       | 24 |           662 |   594 |            68 |    0.897 |
+| Juuse      | Saros        | 58 |          1592 |  1426 |           166 |    0.896 |
+| Stuart     | Skinner      | 51 |          1325 |  1187 |           138 |    0.896 |
+| Charlie    | Lindgren     | 39 |           985 |   883 |           102 |    0.896 |
+| Jonas      | Johansson    | 19 |           554 |   496 |            58 |    0.895 |
+| Alex       | Nedeljkovic  | 38 |          1054 |   942 |           112 |    0.894 |
+| Jonathan   | Quick        | 24 |           657 |   587 |            70 |    0.894 |
+| Tristan    | Jarry        | 36 |           971 |   867 |           104 |    0.893 |
+| Joonas     | Korpisalo    | 27 |           693 |   619 |            74 |    0.893 |
+| Jeremy     | Swayman      | 58 |          1632 |  1456 |           176 |    0.892 |
+| Elvis      | Merzlikins   | 53 |          1557 |  1389 |           168 |    0.892 |
+| Petr       | Mrazek       | 38 |          1066 |   950 |           116 |    0.891 |
+| Ilya       | Samsonov     | 29 |           752 |   670 |            82 |    0.891 |
+| Thatcher   | Demko        | 23 |           569 |   506 |            63 |    0.889 |
+| Ukko-Pekka | Luukkonen    | 55 |          1490 |  1321 |           169 |    0.887 |
+| David      | Rittich      | 34 |           771 |   684 |            87 |    0.887 |
+| Vitek      | Vanecek      | 25 |           724 |   640 |            84 |    0.884 |
+| Samuel     | Ersson       | 47 |          1162 |  1026 |           136 |    0.883 |
+| Justus     | Annunen      | 34 |           814 |   719 |            95 |    0.883 |
+| Connor     | Ingram       | 22 |           558 |   492 |            66 |    0.882 |
+| Daniil     | Tarasov      | 20 |           544 |   479 |            65 |    0.881 |
+| Ivan       | Fedotov      | 26 |           624 |   549 |            75 |    0.880 |
+| Alexandar  | Georgiev     | 49 |          1317 |  1152 |           165 |    0.875 |
+| Philipp    | Grubauer     | 26 |           681 |   596 |            85 |    0.875 |
++------------+--------------+----+---------------+-------+---------------+----------+
+(62 rows)
+
+==============================================================================
+Q7. Which right-shooting defensemen averaged more than 20 minutes of
+    ice time per game during the 2024-25 season, and how do they rank
+    by points per game?
+A defenseman with no points still qualifies (outer join to points).
+@min_games leaves out call-ups whose average rests on a game or two
+(without it, a defenseman with one game and one point ranks second).
+==============================================================================
++----------+------------+-------------+----+---------+--------+-----------------+
+| ppg_rank | first_name | last_name   | gp | avg_toi | points | points_per_game |
++----------+------------+-------------+----+---------+--------+-----------------+
+|        1 | Cale       | Makar       | 80 | 25:43   |     92 |            1.15 |
+|        2 | Adam       | Fox         | 74 | 23:15   |     61 |            0.82 |
+|        3 | Evan       | Bouchard    | 82 | 23:28   |     67 |            0.82 |
+|        4 | Erik       | Karlsson    | 82 | 23:14   |     53 |            0.65 |
+|        5 | John       | Carlson     | 79 | 23:34   |     51 |            0.65 |
+|        6 | Aaron      | Ekblad      | 56 | 23:31   |     33 |            0.59 |
+|        7 | MacKenzie  | Weegar      | 81 | 24:10   |     47 |            0.58 |
+|        8 | Seth       | Jones       | 63 | 24:38   |     36 |            0.57 |
+|        9 | Drew       | Doughty     | 30 | 24:08   |     17 |            0.57 |
+|       10 | Neal       | Pionk       | 69 | 22:04   |     39 |            0.57 |
+|       11 | Colton     | Parayko     | 64 | 23:45   |     36 |            0.56 |
+|       12 | Moritz     | Seider      | 82 | 25:04   |     46 |            0.56 |
+|       13 | Noah       | Dobson      | 71 | 23:16   |     39 |            0.55 |
+|       14 | Tony       | DeAngelo    | 35 | 23:21   |     19 |            0.54 |
+|       15 | Filip      | Hronek      | 61 | 23:54   |     33 |            0.54 |
+|       16 | Brandon    | Montour     | 81 | 22:59   |     41 |            0.51 |
+|       17 | Jared      | Spurgeon    | 66 | 20:27   |     32 |            0.48 |
+|       18 | Alex       | Pietrangelo | 71 | 22:24   |     33 |            0.46 |
+|       19 | Charlie    | McAvoy      | 50 | 23:40   |     23 |            0.46 |
+|       20 | Justin     | Faulk       | 78 | 22:27   |     32 |            0.41 |
+|       21 | Kris       | Letang      | 74 | 23:32   |     30 |            0.41 |
+|       22 | John       | Marino      | 35 | 21:10   |     14 |            0.40 |
+|       23 | Rasmus     | Andersson   | 81 | 23:59   |     31 |            0.38 |
+|       24 | Dante      | Fabbro      | 68 | 20:54   |     26 |            0.38 |
+|       25 | Brock      | Faber       | 78 | 25:32   |     29 |            0.37 |
+|       26 | Sean       | Durzi       | 30 | 20:39   |     11 |            0.37 |
+|       27 | Brent      | Burns       | 82 | 20:57   |     29 |            0.35 |
+|       28 | Adam       | Larsson     | 82 | 21:11   |     28 |            0.34 |
+|       29 | Tyler      | Myers       | 71 | 20:48   |     24 |            0.34 |
+|       30 | Alexandre  | Carrier     | 79 | 20:35   |     25 |            0.32 |
+|       31 | Ryan       | Pulock      | 74 | 21:05   |     23 |            0.31 |
+|       32 | Rasmus     | Ristolainen | 63 | 20:31   |     19 |            0.30 |
+|       33 | Nick       | Jensen      | 71 | 20:13   |     21 |            0.30 |
+|       34 | Cody       | Ceci        | 85 | 21:13   |     24 |            0.28 |
+|       35 | Connor     | Murphy      | 68 | 20:37   |     19 |            0.28 |
+|       36 | Brett      | Pesce       | 72 | 21:19   |     17 |            0.24 |
+|       37 | Artem      | Zub         | 56 | 20:38   |     13 |            0.23 |
+|       38 | Dylan      | DeMelo      | 82 | 21:32   |     19 |            0.23 |
+|       39 | Jacob      | Trouba      | 77 | 20:31   |     14 |            0.18 |
++----------+------------+-------------+----+---------+--------+-----------------+
+(39 rows)
+
+==============================================================================
+Q8. Which NHL teams had the most wins during the 2024-25 regular
+    season, and how many of those wins came in regulation, overtime, or
+    shootouts?
+==============================================================================
++-----------------------+------+-----------------+---------------+---------------+
+| team                  | wins | regulation_wins | overtime_wins | shootout_wins |
++-----------------------+------+-----------------+---------------+---------------+
+| Winnipeg Jets         |   56 |              43 |            11 |             2 |
+| Toronto Maple Leafs   |   52 |              41 |            10 |             1 |
+| Washington Capitals   |   51 |              43 |             6 |             2 |
+| Vegas Golden Knights  |   50 |              46 |             3 |             1 |
+| Dallas Stars          |   50 |              41 |             7 |             2 |
+| Colorado Avalanche    |   49 |              40 |             5 |             4 |
+| Los Angeles Kings     |   48 |              43 |             4 |             1 |
+| Edmonton Oilers       |   48 |              36 |            12 |             0 |
+| Carolina Hurricanes   |   47 |              42 |             5 |             0 |
+| Tampa Bay Lightning   |   47 |              41 |             4 |             2 |
+| Florida Panthers      |   47 |              37 |             4 |             6 |
+| Ottawa Senators       |   45 |              35 |             9 |             1 |
+| Minnesota Wild        |   45 |              33 |             9 |             3 |
+| St. Louis Blues       |   44 |              32 |             8 |             4 |
+| New Jersey Devils     |   42 |              36 |             4 |             2 |
+| Calgary Flames        |   41 |              31 |             5 |             5 |
+| Columbus Blue Jackets |   40 |              30 |             4 |             6 |
+| Montréal Canadiens    |   40 |              30 |             8 |             2 |
+| New York Rangers      |   39 |              35 |             3 |             1 |
+| Detroit Red Wings     |   39 |              30 |             6 |             3 |
+| Utah Hockey Club      |   38 |              30 |             7 |             1 |
+| Vancouver Canucks     |   38 |              28 |             7 |             3 |
+| Buffalo Sabres        |   36 |              29 |             3 |             4 |
+| New York Islanders    |   35 |              28 |             5 |             2 |
+| Seattle Kraken        |   35 |              28 |             5 |             2 |
+| Anaheim Ducks         |   35 |              24 |             7 |             4 |
+| Pittsburgh Penguins   |   34 |              24 |             9 |             1 |
+| Boston Bruins         |   33 |              26 |             7 |             0 |
+| Philadelphia Flyers   |   33 |              21 |             6 |             6 |
+| Nashville Predators   |   30 |              24 |             4 |             2 |
+| Chicago Blackhawks    |   25 |              20 |             3 |             2 |
+| San Jose Sharks       |   20 |              14 |             4 |             2 |
++-----------------------+------+-----------------+---------------+---------------+
+(32 rows)
+
+==============================================================================
+Q9. Which players scored the most power-play goals against the New
+    York Rangers during the 2024-25 season?
+The scorer's team is the team of his stat line in that game; the goal
+counts if that team was playing the Rangers. Players are ranked, and
+the top five ranks are listed (ties included).
+==============================================================================
++---------+------------+-----------+------------+----------+
+| pp_rank | first_name | last_name | scored_for | pp_goals |
++---------+------------+-----------+------------+----------+
+|       1 | Jack       | Hughes    | NJD        |        2 |
+|       1 | Nikita     | Kucherov  | TBL        |        2 |
+|       1 | Timo       | Meier     | NJD        |        2 |
+|       1 | Brayden    | Point     | TBL        |        2 |
+|       1 | Gabriel    | Vilardi   | WPG        |        2 |
++---------+------------+-----------+------------+----------+
+(5 rows)
+
+==============================================================================
+Q10. Which players recorded at least one goal against every team in
+     their own division during the 2024-25 regular season?
+"For all" query. For each player and the team he scored for, there is
+no other team in that team's division that played that season and
+that he failed to score against while playing for it.
+==============================================================================
++------------+-----------+------+--------------+
+| first_name | last_name | team | division     |
++------------+-----------+------+--------------+
+| Alex       | Tuch      | BUF  | Atlantic     |
+| Nick       | Paul      | TBL  | Atlantic     |
+| Brayden    | Point     | TBL  | Atlantic     |
+| Ryan       | Donato    | CHI  | Central      |
+| Filip      | Forsberg  | NSH  | Central      |
+| Nick       | Schmaltz  | UTA  | Central      |
+| Seth       | Jarvis    | CAR  | Metropolitan |
+| Alex       | Ovechkin  | WSH  | Metropolitan |
+| Jaden      | Schwartz  | SEA  | Pacific      |
+| Pavel      | Dorofeyev | VGK  | Pacific      |
++------------+-----------+------+--------------+
+(10 rows)
+
+==============================================================================
+Q11. Which NHL players scored at least one goal against every team in
+     the Atlantic Division during the 2024-25 regular season?
+"For all" query. A player cannot score against a team he plays for,
+so an Atlantic team he played for that season is not required.
+==============================================================================
++------------+-----------+-------------------+
+| first_name | last_name | goals_vs_division |
++------------+-----------+-------------------+
+| Tom        | Wilson    |                15 |
+| Brayden    | Point     |                10 |
+| Alex       | Tuch      |                10 |
+| Alex       | Ovechkin  |                 9 |
+| Nick       | Paul      |                 9 |
+| Dylan      | Strome    |                 9 |
++------------+-----------+-------------------+
+(6 rows)

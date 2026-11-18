@@ -1,0 +1,3 @@
+# Raw NHL API responses downloaded by fetch_nhl.py (hundreds of MB).
+# data.sql is rebuilt from them; they are not part of the submission.
+cache/
